@@ -1,4 +1,76 @@
 package com.pluralsight.models;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+
+// this class represents a customers order at the store
 public class Order {
+
+    // store all menu items to the customers order
+    private final List<Menu> items = new ArrayList<>();
+
+    // adds a menu item to the order
+    public void addItem(Menu menu) {
+        items.add(menu);
+    }
+    // returns all items currently in the order
+    public List<Menu> getItems() {
+        return items;
+    }
+
+    // calculates the total price of all items in the order
+    public BigDecimal calculateTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+
+        for (Menu menu : items) {
+            total = total.add(menu.getPrice());
+        }
+        return total;
+    }
+    //check whether the order meets the stores requirements
+    // an order must contain at least one pizza
+    // or garlic knots or a drink if no pizza is ordered
+    public boolean isValid() {
+        boolean hasPizza = false;
+        boolean hasDrink = false;
+        boolean hasGarlicKnots = false;
+
+        for (Menu menu : items) {
+            if (menu instanceof Pizza) {
+                hasPizza = true;
+            } else if (menu instanceof Drink) {
+                hasDrink = true;
+            } else if (menu instanceof GarlicKnots) {
+                hasGarlicKnots = true;
+            }
+        }
+        return hasPizza || hasDrink || hasGarlicKnots;
+    }
+
+    // displays the items and total price of the order
+    public String displayDetails() {
+        StringBuilder details = new StringBuilder();
+
+        details.append("Pienomenal Order\n");
+        details.append("--------------------------\n");
+
+        for (Menu menu : items) {
+            details.append(items.getClass().getSimpleName());
+            details.append("-$");
+            details.append(menu.getPrice());
+            details.append("\n");
+        }
+        details.append("--------------------------");
+        details.append("Total: $");
+        details.append(calculateTotal());
+
+        return details.toString();
+
+    }
+    // removes all items when a customer cancels an order
+    public void cancel() {
+        items.clear();
+    }
 }
