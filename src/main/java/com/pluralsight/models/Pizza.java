@@ -64,9 +64,26 @@ public class Pizza extends Menu {
     public void addSauce(Sauce sauce) {
         sauces.add(sauce);
     }
+    // returns the base price determined by pizza size
+    public BigDecimal getBasedPrice() {
+        return switch (size) {
+            case PERSONAL -> new BigDecimal("8.50");
+            case MEDIUM -> new BigDecimal("12.00");
+            case LARGE -> new BigDecimal("16.50");
+        };
+        }
 
+    // calculates the complete pizza price, including premium toppings
     @Override
     public BigDecimal getPrice() {
-        return BigDecimal.ZERO;
+        // start with pizza base price
+        BigDecimal total = getBasedPrice();
+
+        // add the price of every topping
+        for (Topping topping : toppings) {
+            total = total.add(topping.getPrice(size));
+        }
+        // return the final pizza price
+        return total;
     }
 }
