@@ -1,0 +1,124 @@
+classDiagram
+    class Pizza {
+        -PizzaSize size
+        -CrustType crustType
+        -boolean stuffedCrust
+        -List~Topping~ toppings
+        -List~Sauce~ sauces
+        +getPrice() BigDecimal
+        +getBasePrice() BigDecimal
+ }
+
+ class Drink {
+     -DrinkSize size
+     -String flavor
+     +getPrice() BigDecimal
+ }
+
+ class GarlicKnots {
+     +getPrice() BigDecimal
+ }
+
+ class Order {
+     -List~MenuItem~ items
+     +addItem(MenuItem item) void
+     +calculateTotal() BigDecimal
+     +displayDetails() void
+     +isValid() boolean
+     +checkout() void
+     +cancel() void
+ }
+
+class Topping {
+    -String name
+    -ToppingCategory category
+    +getPrice(PizzaSize size) BigDecimal
+    -int quantity
+    -ToppingType type
+
+}
+
+class Sauce {
+    <<enumeration>>
+    MARINARA
+    ALFREDO
+    PESTO
+    BBQ
+    BUFFALO
+    OLIVE_OIL
+}
+
+class PizzaSize {
+    <<enumeration>>
+    PERSONAL
+    MEDIUM
+    LARGE
+}
+
+class CrustType {
+    <<enumeration>>
+    THIN
+    REGULAR
+    THICK
+    CAULIFLOWER
+}
+
+class DrinkSize {
+    <<enumeration>>
+    SMALL
+    MEDIUM
+    LARGE
+ }
+
+
+ class ToppingCategory {
+     <<enumeration>>
+     REGULAR
+     PREMIUM
+ }
+
+ class ToppingType {
+     <<enumeration>>
+     MEAT
+     CHEESE
+     OTHER
+ }
+
+ class Receipt {
+     -Order order
+     +generateText() String
+     +saveToFile() void
+     -LocalDateTime createdAt
+ }
+ class MenuItem {
+     <<abstract>>
+     +getPrice() BigDecimal
+ }
+
+ Pizza "1" --> "0..*" Topping : has
+ Pizza --> Sauce : selects
+ Pizza --> PizzaSize : has size
+ Pizza --> CrustType : has crust
+
+ Drink --> DrinkSize : has size
+
+ Topping --> ToppingCategory : has category
+ Topping --> ToppingType : has type
+
+ Receipt --> Order : records
+
+MenuItem <|-- Pizza
+MenuItem <|-- Drink
+MenuItem <|-- GarlicKnots
+
+Order "1" --> "0..*" MenuItem : contains
+
+
+
+
+
+
+
+
+
+
