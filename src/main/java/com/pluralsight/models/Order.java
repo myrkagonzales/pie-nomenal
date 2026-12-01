@@ -53,16 +53,17 @@ public class Order {
     public String displayDetails() {
         StringBuilder details = new StringBuilder();
 
-        details.append("Pienomenal Order\n");
+        details.append("PIE-NOMENAL ORDER\n");
         details.append("--------------------------\n");
 
         for (Menu menu : items) {
-            details.append(items.getClass().getSimpleName());
-            details.append("-$");
+            // Gets the actual class name, such as Pizza or Drink
+            details.append(menu.getClass().getSimpleName());
+            details.append(" - $");
             details.append(menu.getPrice());
             details.append("\n");
         }
-        details.append("--------------------------");
+        details.append("--------------------------\n");
         details.append("Total: $");
         details.append(calculateTotal());
 
