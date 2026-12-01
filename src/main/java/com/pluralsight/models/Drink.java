@@ -29,9 +29,13 @@ public class Drink extends Menu {
     public void setFlavor(String flavor) {
         this.flavor = flavor;
     }
-    // return the drink price
+    // returns the drink price on its size
     @Override
     public BigDecimal getPrice() {
-        return BigDecimal.ZERO;
+        return switch (size) {
+            case SMALL -> new BigDecimal("2.00");
+            case MEDIUM -> new BigDecimal("2.50");
+            case LARGE -> new BigDecimal("3.00");
+        };
     }
 }
