@@ -19,14 +19,14 @@ public class ReceiptWriter {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
         // creates the filename using the receipt creation date and time
-        String fileNmae = receipt.getCreatedAt().format(formatter) + ".txt";
+        String fileName = receipt.getCreatedAt().format(formatter) + ".txt";
 
         //creates the receipt folder if it does not already exist
         Path receiptFolder = Path.of("receipts");
         Files.createDirectories(receiptFolder);
 
         //Creates the complete path for the receipt file
-        Path receiptFile = receiptFolder.resolve(fileNmae);
+        Path receiptFile = receiptFolder.resolve(fileName);
 
         // Writes the receipt text into the file
         try (BufferedWriter writer = Files.newBufferedWriter(receiptFile)) {
