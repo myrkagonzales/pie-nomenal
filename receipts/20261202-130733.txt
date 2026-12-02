@@ -1,0 +1,27 @@
+================================
+           PIE-NOMENAL
+================================
+Date: 2026-12-02 13:07:33
+
+PIE-NOMENAL ORDER
+--------------------------
+Pizza
+Size: MEDIUM
+Crust: REGULAR
+Stuffed Crust: No
+Toppings: Mushrooms,Mozzarella,Pepperoni
+Sauces: MARINARA
+Price: $15.50
+--------------------------
+Drink
+Flavor: Cola
+Size: MEDIUM
+Price: $2.50
+--------------------------
+Garlic Knots
+Price: $1.50
+--------------------------
+Total: $19.50
+================================
+       THANK YOU!
+================================

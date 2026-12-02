@@ -1,13 +1,20 @@
 package com.pluralsight.ui;
+
 import com.pluralsight.models.*;
 import com.pluralsight.util.ReceiptWriter;
+import com.pluralsight.util.SwarmRecommendation;
+
 import java.io.IOException;
+import java.util.List;
 import java.util.Scanner;
 
-// this class handles the screens and interaction with the customer
+
+// Handles the screens and interaction with the customer
 public class UserInterface {
     private final Scanner pizzaScanner = new Scanner(System.in);
     private final ReceiptWriter receiptWriter = new ReceiptWriter();
+    // Handles personalized pizza recommendations
+    private final SwarmRecommendation swarmRecommendation = new SwarmRecommendation();
 
     // display the main menu
     public void display() {
@@ -135,6 +142,9 @@ public class UserInterface {
             Pizza pizza = new Pizza(size, crust, stuffedCrust);
 
             addToppings(pizza);
+            // show personalized recommendations
+            displayRecommendations(pizza);
+
             addSauces(pizza);
 
             System.out.println("\nPizza added to your order!");
@@ -142,6 +152,22 @@ public class UserInterface {
 
             order.addItem(pizza);
         }
+        // display personalized topping recommendations for the customer
+    private void displayRecommendations(Pizza pizza) {
+        List<String> recommendations = swarmRecommendation.getRecommendations(pizza);
+
+        System.out.println("\n===== PIE-NOMENAL SMART RECOMMENDATIONS =====");
+        if (recommendations.isEmpty()) {
+            System.out.println("No recommendations available yet.");
+            return;
+        }
+        System.out.println("You might also enjoy:");
+
+        for(String recommendation : recommendations) {
+            System.out.println("- " + recommendation);
+        }
+        System.out.println("We recommend... You choose what to add!");
+    }
         // allow the customer to select toppings
     private void addToppings(Pizza pizza) {
         boolean addingToppings = true;
