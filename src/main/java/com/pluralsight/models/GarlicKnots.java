@@ -14,4 +14,13 @@ public class GarlicKnots extends Menu {
     public BigDecimal getPrice() {
         return new BigDecimal("1.50");
     }
+    // creates a readable description of the garlic knots
+    public String displayDetails() {
+        StringBuilder details = new StringBuilder();
+
+        details.append("Garlic Knots\n");
+        details.append("Price: $").append(getPrice());
+
+        return details.toString();
+    }
 }

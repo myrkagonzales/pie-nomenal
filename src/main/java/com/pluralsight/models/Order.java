@@ -61,6 +61,12 @@ public class Order {
             if (menu instanceof Pizza) {
                 Pizza pizza = (Pizza) menu;
                 details.append(pizza.displayDetails());
+            } else if (menu instanceof Drink) {
+                Drink drink = (Drink) menu;
+                details.append(drink.displayDetails());
+            } else if (menu instanceof GarlicKnots) {
+                GarlicKnots garlicKnots = (GarlicKnots) menu;
+                details.append(garlicKnots.displayDetails());
             } else {
                 //display the name and price of other menu items
                 details.append(menu.getClass().getSimpleName());

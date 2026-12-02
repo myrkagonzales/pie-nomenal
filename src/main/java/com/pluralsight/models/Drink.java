@@ -2,6 +2,7 @@ package com.pluralsight.models;
 
 import java.math.BigDecimal;
 
+// this class represents a drink added to a customers order
 public class Drink extends Menu {
 
     // stores drinks size and flavor
@@ -37,5 +38,17 @@ public class Drink extends Menu {
             case MEDIUM -> new BigDecimal("2.50");
             case LARGE -> new BigDecimal("3.00");
         };
+    }
+    // create a readable description of the customer's drink
+    public String displayDetails() {
+        StringBuilder details = new StringBuilder();
+
+        details.append("Drink\n");
+        details.append("Flavor: ").append(flavor).append("\n");
+        details.append("Size: ").append(size).append("\n");
+        details.append("Price: $").append(getPrice());
+
+        return details.toString();
+
     }
 }
