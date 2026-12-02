@@ -54,7 +54,7 @@ public class UserInterface {
                     addPizza(order);
                     break;
                 case "2":
-                    System.out.println("Drink customization");
+                    addDrink(order);
                     break;
                 case "3":
                     order.addItem(new GarlicKnots());
@@ -71,6 +71,42 @@ public class UserInterface {
             }
         }
     }
+        // allows the customer to choose a drink size and flavor
+        private void addDrink(Order order) {
+            System.out.println("\n===== DRINK =====");
+
+            // display available drink sizes
+            DrinkSize[] sizes = DrinkSize.values();
+
+            for (int i = 0; i < sizes.length; i++) {
+                System.out.println((i + 1) +")" + sizes[i]);
+            }
+            int sizeChoice = readChoice(sizes.length, false);
+            DrinkSize size = sizes[sizeChoice - 1];
+
+            // display available drink flavors
+            String[] flavors = {
+                    "Cola",
+                    "Diet Cola",
+                    "Sprite",
+                    "Fruit Punch",
+                    "Water"
+            };
+            System.out.println("\nChoose your beverage: ");
+            for (int i = 0; i < flavors.length; i++) {
+                System.out.println((i + 1) + ") " + flavors[i]);
+            }
+            int flavorChoice = readChoice(flavors.length, false);
+            String flavor = flavors[flavorChoice - 1];
+
+            // create the drink and add to order
+            Drink drink = new Drink(size, flavor);
+            order.addItem(drink);
+
+            System.out.println("\nDrink added to your order!");
+            System.out.println(drink.displayDetails());
+
+        }
         // creates and customizes one pizza
         private void addPizza (Order order) {
             System.out.println("\n===== PIZZA CUSTOMIZATION =====");
