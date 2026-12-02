@@ -1,0 +1,25 @@
+================================
+           PIE-NOMENAL
+================================
+Date: 2026-12-02 16:48:13
+
+PIE-NOMENAL ORDER
+--------------------------
+Pizza
+Size: PERSONAL
+Crust: REGULAR
+Stuffed Crust: No
+Toppings: Pepperoni,Mozzarella
+Sauces: MARINARA
+Sides: Parmesan
+Price: $10.25
+--------------------------
+Drink
+Flavor: Cola
+Size: SMALL
+Price: $2.00
+--------------------------
+Total: $12.25
+================================
+       THANK YOU!
+================================

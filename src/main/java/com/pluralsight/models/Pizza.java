@@ -14,6 +14,7 @@ public class Pizza extends Menu {
     // Stores the topping and sauce selected for this pizza order
     private List<Topping> toppings = new ArrayList<>();
     private List<Sauce> sauces = new ArrayList<>();
+    private List<String> sides = new ArrayList<>();
 
     // creates pizza with its selected size, crust, and stuffed crust option
     public Pizza(PizzaSize size, CrustType crustType, boolean stuffedCrust) {
@@ -63,6 +64,17 @@ public class Pizza extends Menu {
     public void addSauce(Sauce sauce) {
         sauces.add(sauce);
     }
+
+    // returns the selected sides
+    public List<String> getSides() {
+        return sides;
+    }
+
+    // adds side to the pizza
+    public void addSide(String side) {
+        sides.add(side);
+    }
+
     // returns the base price determined by pizza size
     public BigDecimal getBasePrice() {
         return switch (size) {
@@ -126,6 +138,22 @@ public class Pizza extends Menu {
                 if (i < sauces.size()-1) {
                     details.append(", ");
 
+                }
+            }
+        }
+        details.append("\n");
+
+        // display selected sides
+        details.append("Sides: ");
+
+        if (sides.isEmpty()) {
+            details.append("None");
+        } else {
+            for (int i = 0; i < sides.size(); i++) {
+                details.append(sides.get(i));
+
+                if (i < sides.size() -1) {
+                    details.append(", ");
                 }
             }
         }

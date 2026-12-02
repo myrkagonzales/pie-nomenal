@@ -146,6 +146,7 @@ public class UserInterface {
             displayRecommendations(pizza);
 
             addSauces(pizza);
+            addSides(pizza);
 
             System.out.println("\nPizza added to your order!");
             System.out.println(pizza.displayDetails());
@@ -253,6 +254,30 @@ public class UserInterface {
                  System.out.println("Sauce added!");
              }
         }
+    }
+    // allows the customer to select sides
+    private void addSides(Pizza pizza) {
+        String[] sides = {"Red Pepper", "Parmesan"};
+        boolean addingSides = true;
+
+        while (addingSides) {
+            System.out.println("\n===== SIDES =====");
+
+            for (int i = 0; i < sides.length; i++) {
+                System.out.println((i + 1) + ") " + sides[i]);
+            }
+            System.out.println("0) Finish Sides");
+
+            int choice = readChoice(sides.length, true);
+
+            if (choice == 0) {
+                addingSides = false;
+            } else {
+                pizza.addSide(sides[choice - 1]);
+                System.out.println(sides[choice - 1] + " added!");
+            }
+        }
+
     }
     // reads a menu choice and checks that it is within range
     private int readChoice(int maximum, boolean allowZero) {
