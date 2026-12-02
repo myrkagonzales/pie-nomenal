@@ -65,7 +65,7 @@ public class Pizza extends Menu {
         sauces.add(sauce);
     }
     // returns the base price determined by pizza size
-    public BigDecimal getBasedPrice() {
+    public BigDecimal getBasePrice() {
         return switch (size) {
             case PERSONAL -> new BigDecimal("8.50");
             case MEDIUM -> new BigDecimal("12.00");
@@ -77,7 +77,7 @@ public class Pizza extends Menu {
     @Override
     public BigDecimal getPrice() {
         // start with pizza base price
-        BigDecimal total = getBasedPrice();
+        BigDecimal total = getBasePrice();
 
         // add the price of every topping
         for (Topping topping : toppings) {
@@ -85,5 +85,54 @@ public class Pizza extends Menu {
         }
         // return the final pizza price
         return total;
+    }
+    // creates a readable description of the customer's pizza
+    public String displayDetails() {
+        StringBuilder details = new StringBuilder();
+
+        details.append("Pizza\n");
+        details.append("Size: ").append(size).append("\n");
+        details.append("Crust: ").append(crustType).append("\n");
+        details.append("Stuffed Crust: ").append(stuffedCrust ? "Yes" : "No").append("\n");
+
+        // display all selected toppings
+        details.append("Toppings: ");
+
+        if (toppings.isEmpty()) {
+            details.append("None");
+        } else {
+            for (int i = 0; i < toppings.size(); i++) {
+                Topping topping = toppings.get(i);
+
+                details.append(topping.getName());
+
+                // show the quantity when more than one portion is selected
+                if (topping.getQuantity() > 1) {
+                    details.append(" x").append(topping.getQuantity()).append(")");
+                }
+                if (i < toppings.size()-1) {
+                    details.append(",");
+                }
+            }
+        }
+        details.append("\n");
+
+        // display all selected sauces
+        details.append("Sauces: ");
+        if (sauces.isEmpty()) {
+            details.append("None");
+        } else {
+            for (int i = 0; i < sauces.size(); i++) {
+                details.append(sauces.get(i));
+                if (i < sauces.size()-1) {
+                    details.append(", ");
+
+                }
+            }
+        }
+        details.append("\n");
+        details.append("Price: $").append(getPrice());
+
+        return details.toString();
     }
 }

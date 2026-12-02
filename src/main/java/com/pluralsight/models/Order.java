@@ -1,5 +1,4 @@
 package com.pluralsight.models;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -56,20 +55,27 @@ public class Order {
         details.append("PIE-NOMENAL ORDER\n");
         details.append("--------------------------\n");
 
+        /// display each item in the order
         for (Menu menu : items) {
-            // Gets the actual class name, such as Pizza or Drink
-            details.append(menu.getClass().getSimpleName());
-            details.append(" - $");
-            details.append(menu.getPrice());
-            details.append("\n");
+            // if the item is a pizza, display its full customization details
+            if (menu instanceof Pizza) {
+                Pizza pizza = (Pizza) menu;
+                details.append(pizza.displayDetails());
+            } else {
+                //display the name and price of other menu items
+                details.append(menu.getClass().getSimpleName());
+                details.append(" - $");
+                details.append(menu.getPrice());
+            }
+            details.append("\n--------------------------\n");
         }
-        details.append("--------------------------\n");
-        details.append("Total: $");
-        details.append(calculateTotal());
+            // display complete order total
+            details.append("Total: $");
+            details.append(calculateTotal());
 
-        return details.toString();
+            return details.toString();
+        }
 
-    }
     // removes all items when a customer cancels an order
     public void cancel() {
         items.clear();
