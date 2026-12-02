@@ -70,12 +70,34 @@ public class Topping {
     }
        // premium meat topping prices
         if (type == ToppingType.MEAT) {
-            return switch (size) {
+            BigDecimal firstPortionPrice = switch (size) {
                 case PERSONAL -> new BigDecimal("1.00");
                 case MEDIUM -> new BigDecimal("2.00");
                 case LARGE -> new BigDecimal("3.00");
             };
+            BigDecimal extraPortionPrice = switch (size) {
+                case PERSONAL -> new BigDecimal("0.50");
+                case MEDIUM -> new BigDecimal("1.00");
+                case LARGE -> new BigDecimal("1.50");
+            };
+            return firstPortionPrice.add(
+                    extraPortionPrice.multiply(BigDecimal.valueOf(quantity - 1)));
             }
+        // premium cheese topping pricing
+        if (type == ToppingType.CHEESE) {
+            BigDecimal firstPortionPrice = switch (size) {
+                case PERSONAL -> new BigDecimal("0.75");
+                case MEDIUM -> new BigDecimal("1.50");
+                case LARGE -> new BigDecimal("2.25");
+            };
+            BigDecimal extraPortionPrice = switch (size) {
+                case PERSONAL -> new BigDecimal("0.30");
+                case MEDIUM -> new BigDecimal("0.60");
+                case LARGE -> new BigDecimal("0.90");
+            };
+
+            return firstPortionPrice.add(extraPortionPrice.multiply(BigDecimal.valueOf(quantity -1)));
+        }
         // premium toppings of other types do not have an assigned price yet
         return BigDecimal.ZERO;
         }

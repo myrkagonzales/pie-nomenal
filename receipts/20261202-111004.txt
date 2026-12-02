@@ -1,0 +1,19 @@
+================================
+           PIE-NOMENAL
+================================
+Date: 2026-12-02 11:10:04
+
+PIE-NOMENAL ORDER
+--------------------------
+Pizza
+Size: PERSONAL
+Crust: REGULAR
+Stuffed Crust: Yes
+Toppings: Mushrooms,Pepperoni x2,Mozzarella
+Sauces: MARINARA, MARINARA
+Price: $10.75
+--------------------------
+Total: $10.75
+================================
+       THANK YOU!
+================================

@@ -108,7 +108,7 @@ public class Pizza extends Menu {
 
                 // show the quantity when more than one portion is selected
                 if (topping.getQuantity() > 1) {
-                    details.append(" x").append(topping.getQuantity()).append(")");
+                    details.append(" x").append(topping.getQuantity());
                 }
                 if (i < toppings.size()-1) {
                     details.append(",");
