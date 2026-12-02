@@ -7,10 +7,10 @@ import java.time.format.DateTimeFormatter;
 public class Receipt {
 
     // stores the customer's order
-    private Order order;
+    private final Order order;
 
     // stores the date and time the receipt was created
-    private LocalDateTime createdAt;
+    private final LocalDateTime createdAt;
 
     // creates a receipt for an order and records its creation time
     public Receipt(Order order) {
@@ -42,7 +42,7 @@ public class Receipt {
         receiptText.append(createdAt.format(formatter));
         receiptText.append("\n\n");
 
-        // combine and adds the order details and total
+        // combine and adds the order details and total to the receipt
         receiptText.append(order.displayDetails());
 
         receiptText.append("\n================================\n");

@@ -1,13 +1,11 @@
 package com.pluralsight.util;
-
 import com.pluralsight.models.Receipt;
-
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
+
 
 // ReceiptWriter handles saving customers receipt to text files
 public class ReceiptWriter {
