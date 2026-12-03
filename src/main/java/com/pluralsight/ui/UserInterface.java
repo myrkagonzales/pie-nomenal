@@ -11,10 +11,19 @@ import java.util.Scanner;
 
 // Handles the screens and interaction with the customer
 public class UserInterface {
+
+    // ==================================================
+    //                       FIELDS
+    // ==================================================
+
     private final Scanner pizzaScanner = new Scanner(System.in);
     private final ReceiptWriter receiptWriter = new ReceiptWriter();
     // Handles personalized pizza recommendations
     private final SwarmRecommendation swarmRecommendation = new SwarmRecommendation();
+
+    // ==================================================
+    //                    MAIN MENU
+    // ==================================================
 
     // display the main menu
     public void display() {
@@ -41,6 +50,11 @@ public class UserInterface {
             }
         }
     }
+
+    // ==================================================
+    //                   ORDER MANAGEMENT
+    // ==================================================
+
     //creates a new order and displays its menu
     private void startNewOrder() {
         Order order = new Order();
@@ -78,82 +92,96 @@ public class UserInterface {
             }
         }
     }
-        // allows the customer to choose a drink size and flavor
-        private void addDrink(Order order) {
-            System.out.println("\n===== DRINK =====");
 
-            // display available drink sizes
-            DrinkSize[] sizes = DrinkSize.values();
+    // ==================================================
+    //                    DRINK MENU
+    // ==================================================
 
-            for (int i = 0; i < sizes.length; i++) {
-                System.out.println((i + 1) +")" + sizes[i]);
-            }
-            int sizeChoice = readChoice(sizes.length, false);
-            DrinkSize size = sizes[sizeChoice - 1];
+    // allows the customer to choose a drink size and flavor
+    private void addDrink(Order order) {
+        System.out.println("\n===== DRINK =====");
 
-            // display available drink flavors
-            String[] flavors = {
-                    "Cola",
-                    "Diet Cola",
-                    "Sprite",
-                    "Fruit Punch",
-                    "Water"
-            };
-            System.out.println("\nChoose your beverage: ");
-            for (int i = 0; i < flavors.length; i++) {
-                System.out.println((i + 1) + ") " + flavors[i]);
-            }
-            int flavorChoice = readChoice(flavors.length, false);
-            String flavor = flavors[flavorChoice - 1];
+        // display available drink sizes
+        DrinkSize[] sizes = DrinkSize.values();
 
-            // create the drink and add to order
-            Drink drink = new Drink(size, flavor);
-            order.addItem(drink);
-
-            System.out.println("\nDrink added to your order!");
-            System.out.println(drink.displayDetails());
-
+        for (int i = 0; i < sizes.length; i++) {
+            System.out.println((i + 1) + ")" + sizes[i]);
         }
-        // creates and customizes one pizza
-        private void addPizza (Order order) {
-            System.out.println("\n===== PIZZA CUSTOMIZATION =====");
+        int sizeChoice = readChoice(sizes.length, false);
+        DrinkSize size = sizes[sizeChoice - 1];
 
-            PizzaSize[] sizes = PizzaSize.values();
-
-            for (int i = 0; i < sizes.length; i++) {
-                System.out.println((i + 1) + ") " + sizes[i]);
-            }
-            int sizeChoice = readChoice(sizes.length, false);
-            PizzaSize size = sizes[sizeChoice - 1];
-
-            CrustType[] crusts = CrustType.values();
-
-            System.out.println("\nChoose your crust:");
-            for (int i = 0; i < crusts.length; i++) {
-                System.out.println((i + 1) + ") " + crusts[i]);
-            }
-
-            int crustChoice = readChoice(crusts.length, false);
-            CrustType crust = crusts[crustChoice - 1];
-
-            System.out.print("Would you like stuffed crust? (Y/N): ");
-            boolean stuffedCrust = pizzaScanner.nextLine().equalsIgnoreCase("Y");
-
-            Pizza pizza = new Pizza(size, crust, stuffedCrust);
-
-            addToppings(pizza);
-            // show personalized recommendations
-            displayRecommendations(pizza);
-
-            addSauces(pizza);
-            addSides(pizza);
-
-            System.out.println("\nPizza added to your order!");
-            System.out.println(pizza.displayDetails());
-
-            order.addItem(pizza);
+        // display available drink flavors
+        String[] flavors = {
+                "Cola",
+                "Diet Cola",
+                "Sprite",
+                "Fruit Punch",
+                "Water"
+        };
+        System.out.println("\nChoose your beverage: ");
+        for (int i = 0; i < flavors.length; i++) {
+            System.out.println((i + 1) + ") " + flavors[i]);
         }
-        // display personalized topping recommendations for the customer
+        int flavorChoice = readChoice(flavors.length, false);
+        String flavor = flavors[flavorChoice - 1];
+
+        // create the drink and add to order
+        Drink drink = new Drink(size, flavor);
+        order.addItem(drink);
+
+        System.out.println("\nDrink added to your order!");
+        System.out.println(drink.displayDetails());
+
+    }
+    // ==================================================
+    //                 PIZZA CUSTOMIZATION
+    // ==================================================
+
+    // creates and customizes one pizza
+    private void addPizza(Order order) {
+        System.out.println("\n===== PIZZA CUSTOMIZATION =====");
+
+        PizzaSize[] sizes = PizzaSize.values();
+
+        for (int i = 0; i < sizes.length; i++) {
+            System.out.println((i + 1) + ") " + sizes[i]);
+        }
+        int sizeChoice = readChoice(sizes.length, false);
+        PizzaSize size = sizes[sizeChoice - 1];
+
+        CrustType[] crusts = CrustType.values();
+
+        System.out.println("\nChoose your crust:");
+        for (int i = 0; i < crusts.length; i++) {
+            System.out.println((i + 1) + ") " + crusts[i]);
+        }
+
+        int crustChoice = readChoice(crusts.length, false);
+        CrustType crust = crusts[crustChoice - 1];
+
+        System.out.print("Would you like stuffed crust? (Y/N): ");
+        boolean stuffedCrust = pizzaScanner.nextLine().equalsIgnoreCase("Y");
+
+        Pizza pizza = new Pizza(size, crust, stuffedCrust);
+
+        addToppings(pizza);
+        // show personalized recommendations
+        displayRecommendations(pizza);
+
+        addSauces(pizza);
+        addSides(pizza);
+
+        System.out.println("\nPizza added to your order!");
+        System.out.println(pizza.displayDetails());
+
+        order.addItem(pizza);
+    }
+
+    // ==================================================
+    //              SWARM RECOMMENDATIONS
+    // ==================================================
+
+    // display personalized topping recommendations for the customer
     private void displayRecommendations(Pizza pizza) {
         List<String> recommendations = swarmRecommendation.getRecommendations(pizza);
 
@@ -164,12 +192,17 @@ public class UserInterface {
         }
         System.out.println("You might also enjoy:");
 
-        for(String recommendation : recommendations) {
+        for (String recommendation : recommendations) {
             System.out.println("- " + recommendation);
         }
         System.out.println("We recommend... You choose what to add!");
     }
-        // allow the customer to select toppings
+
+    // ==================================================
+    //                   TOPPING MENU
+    // ==================================================
+
+    // allow the customer to select toppings
     private void addToppings(Pizza pizza) {
         boolean addingToppings = true;
 
@@ -213,6 +246,11 @@ public class UserInterface {
 
         }
     }
+
+    // ==================================================
+    //                 TOPPING SELECTION
+    // ==================================================
+
     // add the selected topping and quantity to the pizza order
     private void selectTopping(Pizza pizza, String[] options,
                                ToppingCategory category, ToppingType type) {
@@ -233,6 +271,11 @@ public class UserInterface {
         pizza.addTopping(topping);
         System.out.println("Topping added!");
     }
+
+    // ==================================================
+    //                     SAUCE MENU
+    // ==================================================
+
     // allows the customer to select sauces
     private void addSauces(Pizza pizza) {
         Sauce[] sauces = Sauce.values();
@@ -242,19 +285,24 @@ public class UserInterface {
             System.out.println("\n===== SAUCES =====");
 
             for (int i = 0; i < sauces.length; i++) {
-                System.out.println((i + 1) +")" + sauces[i]);
+                System.out.println((i + 1) + ")" + sauces[i]);
             }
             System.out.println("0) Finish Sauces");
 
             int choice = readChoice(sauces.length, true);
-             if (choice == 0) {
-                 addingSauces = false;
-             } else {
-                 pizza.addSauce(sauces[choice - 1]);
-                 System.out.println("Sauce added!");
-             }
+            if (choice == 0) {
+                addingSauces = false;
+            } else {
+                pizza.addSauce(sauces[choice - 1]);
+                System.out.println("Sauce added!");
+            }
         }
     }
+
+    // ==================================================
+    //                      SIDES MENU
+    // ==================================================
+
     // allows the customer to select sides
     private void addSides(Pizza pizza) {
         String[] sides = {"Red Pepper", "Parmesan"};
@@ -279,6 +327,11 @@ public class UserInterface {
         }
 
     }
+
+    // ==================================================
+    //                   INPUT VALIDATION
+    // ==================================================
+
     // reads a menu choice and checks that it is within range
     private int readChoice(int maximum, boolean allowZero) {
         while (true) {
@@ -298,6 +351,7 @@ public class UserInterface {
             System.out.println("Invalid choice. Please try again.");
         }
     }
+
     // reads a positive number for topping quantity
     private int readPositiveNumber() {
         while (true) {
@@ -313,6 +367,11 @@ public class UserInterface {
             System.out.println("Please enter a number greater than zero.");
         }
     }
+
+    // ==================================================
+    //                  CHECKOUT PROCESS
+    // ==================================================
+
     // displays order details and handles confirmation or cancellation
     private boolean checkout(Order order) {
         System.out.println("\n===== CHECKOUT =====");
@@ -334,6 +393,11 @@ public class UserInterface {
         }
         return true;
     }
+
+    // ==================================================
+    //                  RECEIPT GENERATION
+    // ==================================================
+
     // create and save customers receipt
     private void createReceipt(Order order) {
         Receipt receipt = new Receipt(order);

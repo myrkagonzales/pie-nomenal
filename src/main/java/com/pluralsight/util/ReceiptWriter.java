@@ -10,6 +10,10 @@ import java.time.format.DateTimeFormatter;
 // ReceiptWriter handles saving customers receipt to text files
 public class ReceiptWriter {
 
+    // ==================================================
+    //                  RECEIPT SAVING
+    // ==================================================
+
     // saves a receipt inside the receipts folder
     public void saveReceipt(Receipt receipt) throws IOException {
 

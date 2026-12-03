@@ -5,15 +5,27 @@ import java.math.BigDecimal;
 // this class represents a drink added to a customers order
 public class Drink extends Menu {
 
+    // ==================================================
+    //                       FIELDS
+    // ==================================================
+
     // stores drinks size and flavor
     private DrinkSize size;
     private String flavor;
+
+    // ==================================================
+    //                    CONSTRUCTOR
+    // ==================================================
 
     // constructor that will create a drink with its selected size and flavor
     public Drink(DrinkSize size, String flavor) {
         this.size = size;
         this.flavor = flavor;
     }
+
+    // ==================================================
+    //                GETTERS AND SETTERS
+    // ==================================================
 
     public DrinkSize getSize() {
         return size;
@@ -30,6 +42,11 @@ public class Drink extends Menu {
     public void setFlavor(String flavor) {
         this.flavor = flavor;
     }
+
+    // ==================================================
+    //                   PRICING METHODS
+    // ==================================================
+
     // returns the drink price on its size
     @Override
     public BigDecimal getPrice() {
@@ -39,6 +56,11 @@ public class Drink extends Menu {
             case LARGE -> new BigDecimal("3.00");
         };
     }
+
+    // ==================================================
+    //                   DISPLAY METHODS
+    // ==================================================
+
     // create a readable description of the customer's drink
     public String displayDetails() {
         StringBuilder details = new StringBuilder();

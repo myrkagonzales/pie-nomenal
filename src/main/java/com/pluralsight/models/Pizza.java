@@ -6,7 +6,11 @@ import java.util.List;
 // Representation of customers customized pizza order
 public class Pizza extends Menu {
 
-    // Storing pizza size, crust and stuffed crust selection
+    // ==================================================
+    //                    FIELDS
+    // ==================================================
+
+    // Stores pizza size, crust and stuffed crust selection
     private PizzaSize size;
     private CrustType crustType;
     private boolean stuffedCrust;
@@ -16,12 +20,20 @@ public class Pizza extends Menu {
     private List<Sauce> sauces = new ArrayList<>();
     private List<String> sides = new ArrayList<>();
 
+    // ==================================================
+    //                  CONSTRUCTOR
+    // ==================================================
+
     // creates pizza with its selected size, crust, and stuffed crust option
     public Pizza(PizzaSize size, CrustType crustType, boolean stuffedCrust) {
         this.size = size;
         this.crustType = crustType;
         this.stuffedCrust = stuffedCrust;
     }
+
+    // ==================================================
+    //              GETTERS AND SETTERS
+    // ==================================================
 
     public PizzaSize getSize() {
         return size;
@@ -46,6 +58,10 @@ public class Pizza extends Menu {
     public void setStuffedCrust(boolean stuffedCrust) {
         this.stuffedCrust = stuffedCrust;
     }
+
+    // ==================================================
+    //             PIZZA CUSTOMIZATION
+    // ==================================================
 
     public List<Topping> getToppings() {
         return toppings;
@@ -75,6 +91,10 @@ public class Pizza extends Menu {
         sides.add(side);
     }
 
+    // ==================================================
+    //                PRICING METHODS
+    // ==================================================
+
     // returns the base price determined by pizza size
     public BigDecimal getBasePrice() {
         return switch (size) {
@@ -97,6 +117,11 @@ public class Pizza extends Menu {
         // return the final pizza price
         return total;
     }
+
+    // ==================================================
+    //                DISPLAY METHODS
+    // ==================================================
+
     // creates a readable description of the customer's pizza
     public String displayDetails() {
         StringBuilder details = new StringBuilder();

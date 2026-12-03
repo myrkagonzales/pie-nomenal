@@ -6,11 +6,19 @@ import java.time.format.DateTimeFormatter;
 // this class represents a receipt for a customer's completed order
 public class Receipt {
 
+    // ==================================================
+    //                       FIELDS
+    // ==================================================
+
     // stores the customer's order
     private final Order order;
 
     // stores the date and time the receipt was created
     private final LocalDateTime createdAt;
+
+    // ==================================================
+    //                    CONSTRUCTOR
+    // ==================================================
 
     // creates a receipt for an order and records its creation time
     public Receipt(Order order) {
@@ -19,6 +27,10 @@ public class Receipt {
 
     }
 
+    // ==================================================
+    //                      GETTERS
+    // ==================================================
+
     public Order getOrder() {
         return order;
     }
@@ -26,6 +38,10 @@ public class Receipt {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
+
+    // ==================================================
+    //                  RECEIPT GENERATION
+    // ==================================================
 
     // generate the text that will appear on the receipt
     public String generateText() {

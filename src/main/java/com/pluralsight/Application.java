@@ -6,6 +6,10 @@ import com.pluralsight.ui.UserInterface;
 public class Application {
     public static void main(String[] args) {
 
+        // ==================================================
+        //               APPLICATION ENTRY POINT
+        // ==================================================
+
         // create the user interface
         UserInterface userInterface = new UserInterface();
 

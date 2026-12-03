@@ -1,4 +1,5 @@
 package com.pluralsight.models;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,17 +8,35 @@ import java.util.List;
 // this class represents a customers order at the store
 public class Order {
 
+    // ==================================================
+    //                       FIELDS
+    // ==================================================
+
     // store all menu items to the customers order
     private final List<Menu> items = new ArrayList<>();
+
+    // ==================================================
+    //                ORDER MANAGEMENT
+    // ==================================================
 
     // adds a menu item to the order
     public void addItem(Menu menu) {
         items.add(menu);
     }
+
     // returns all items currently in the order
     public List<Menu> getItems() {
         return items;
     }
+
+    // removes all items when a customer cancels an order
+    public void cancel() {
+        items.clear();
+    }
+
+    // ==================================================
+    //                  PRICING METHODS
+    // ==================================================
 
     // calculates the total price of all items in the order
     public BigDecimal calculateTotal() {
@@ -28,6 +47,11 @@ public class Order {
         }
         return total;
     }
+
+    // ==================================================
+    //                 ORDER VALIDATION
+    // ==================================================
+
     //check whether the order meets the stores requirements
     // an order must contain at least one pizza
     // or garlic knots or a drink if no pizza is ordered
@@ -47,6 +71,10 @@ public class Order {
         }
         return hasPizza || hasDrink || hasGarlicKnots;
     }
+
+    // ==================================================
+    //                  DISPLAY METHODS
+    // ==================================================
 
     // displays the items and total price of the order
     public String displayDetails() {
@@ -75,15 +103,10 @@ public class Order {
             }
             details.append("\n--------------------------\n");
         }
-            // display complete order total
-            details.append("Total: $");
-            details.append(calculateTotal());
+        // display complete order total
+        details.append("Total: $");
+        details.append(calculateTotal());
 
-            return details.toString();
-        }
-
-    // removes all items when a customer cancels an order
-    public void cancel() {
-        items.clear();
+        return details.toString();
     }
 }
