@@ -27,11 +27,8 @@ pie-nomenal/
 ├── src/main/       # Core Java packages, classes, enums, and POS UI flow
 └── pom.xml         # Maven project configuration
 
-### 🖥️ Preview
 
-<div align="center">
-  <img width="790" height="421" alt="Pie-Nomenal Console Preview" src="https://github.com/user-attachments/assets/9cf44f5c-4966-4d8f-88e3-c6e1d5facf8d" />
-</div>
+
 
 
 
