@@ -53,7 +53,7 @@ public class Receipt {
 
         receiptText.append("\n");
         receiptText.append("************************************************\n");
-        receiptText.append("          \uD83C\uDF55 PIE-NOMENAL \uD83C\uDF77\n");
+        receiptText.append("                 \uD83C\uDF55 PIE-NOMENAL \uD83C\uDF77\n");
         receiptText.append("************************************************\n");
 
         // ==================================================
@@ -78,7 +78,7 @@ public class Receipt {
         receiptText.append("\n");
         receiptText.append("************************************************\n");
         receiptText.append("       THANK YOU FOR DINING WITH US!\n");
-        receiptText.append("       WE HOPE TO SEE YOU AGAIN!\n");
+        receiptText.append("        WE HOPE TO SEE YOU AGAIN!\n");
         receiptText.append("************************************************\n");
         receiptText.append("              \uD83C\uDF55 PIE-NOMENAL \uD83C\uDF77\n");
         receiptText.append("\n");
