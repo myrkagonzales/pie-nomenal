@@ -1,0 +1,28 @@
+
+************************************************
+          🍕 PIE-NOMENAL 🍷
+************************************************
+                 CUSTOMER RECEIPT
+------------------------------------------------
+Date: 12-03-2026 12:12 AM
+------------------------------------------------
+PIE-NOMENAL ORDER
+--------------------------
+🍕 Pizza
+Size: PERSONAL
+Crust: THIN
+Stuffed Crust: No
+Toppings: Pepperoni,Feta
+Sauces: MARINARA, MARINARA
+Sides: Parmesan
+Price: $10.25
+--------------------------
+🍷 Rose Wine (Glass) - $9.00
+--------------------------
+Total: $19.25
+************************************************
+       THANK YOU FOR DINING WITH US!
+       WE HOPE TO SEE YOU AGAIN!
+************************************************
+              🍕 PIE-NOMENAL 🍷
+

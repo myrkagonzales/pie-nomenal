@@ -47,23 +47,41 @@ public class Receipt {
     public String generateText() {
 
         // formats the date and time for the receipt
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM-dd-yyyy hh:mm a");
 
         StringBuilder receiptText = new StringBuilder();
 
-        receiptText.append("================================\n");
-        receiptText.append("           PIE-NOMENAL\n");
-        receiptText.append("================================\n");
-        receiptText.append("Date: ");
-        receiptText.append(createdAt.format(formatter));
-        receiptText.append("\n\n");
+        receiptText.append("\n");
+        receiptText.append("************************************************\n");
+        receiptText.append("          \uD83C\uDF55 PIE-NOMENAL \uD83C\uDF77\n");
+        receiptText.append("************************************************\n");
+
+        // ==================================================
+        //                   ORDER DETAILS
+        // ==================================================
+        //display date and time associated with receipt
+        receiptText.append("                 CUSTOMER RECEIPT\n");
+        receiptText.append("------------------------------------------------\n");
+        receiptText.append("Date: ")
+                .append(createdAt.format(formatter))
+                .append("\n");
+
+        receiptText.append("------------------------------------------------\n");
 
         // combine and adds the order details and total to the receipt
         receiptText.append(order.displayDetails());
 
-        receiptText.append("\n================================\n");
-        receiptText.append("       THANK YOU!\n");
-        receiptText.append("================================\n");
+        // ==================================================
+        //                  RECEIPT FOOTER
+        // ==================================================
+
+        receiptText.append("\n");
+        receiptText.append("************************************************\n");
+        receiptText.append("       THANK YOU FOR DINING WITH US!\n");
+        receiptText.append("       WE HOPE TO SEE YOU AGAIN!\n");
+        receiptText.append("************************************************\n");
+        receiptText.append("              \uD83C\uDF55 PIE-NOMENAL \uD83C\uDF77\n");
+        receiptText.append("\n");
 
         return receiptText.toString();
     }

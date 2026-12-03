@@ -1,0 +1,33 @@
+
+************************************************
+          🍕 PIE-NOMENAL 🍷
+************************************************
+                 CUSTOMER RECEIPT
+------------------------------------------------
+Date: 12-03-2026 12:06 AM
+------------------------------------------------
+PIE-NOMENAL ORDER
+--------------------------
+🥤 ColaDrink
+   Size: SMALL
+   Price: $2.00
+--------------------------
+Pizza
+Size: PERSONAL
+Crust: REGULAR
+Stuffed Crust: No
+Toppings: Pepperoni,Mozzarella
+Sauces: MARINARA
+Sides: Parmesan, Red Pepper
+Price: $10.25
+--------------------------
+Garlic Knots
+Price: $1.50
+--------------------------
+Total: $13.75
+************************************************
+       THANK YOU FOR DINING WITH US!
+             WE HOPE TO SEE YOU AGAIN!
+************************************************
+              🍕 PIE-NOMENAL 🍷
+

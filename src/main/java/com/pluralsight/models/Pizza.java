@@ -1,4 +1,5 @@
 package com.pluralsight.models;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -102,7 +103,7 @@ public class Pizza extends Menu {
             case MEDIUM -> new BigDecimal("12.00");
             case LARGE -> new BigDecimal("16.50");
         };
-        }
+    }
 
     // calculates the complete pizza price, including premium toppings
     @Override
@@ -126,7 +127,7 @@ public class Pizza extends Menu {
     public String displayDetails() {
         StringBuilder details = new StringBuilder();
 
-        details.append("Pizza\n");
+        details.append("\uD83C\uDF55 Pizza\n");
         details.append("Size: ").append(size).append("\n");
         details.append("Crust: ").append(crustType).append("\n");
         details.append("Stuffed Crust: ").append(stuffedCrust ? "Yes" : "No").append("\n");
@@ -146,7 +147,7 @@ public class Pizza extends Menu {
                 if (topping.getQuantity() > 1) {
                     details.append(" x").append(topping.getQuantity());
                 }
-                if (i < toppings.size()-1) {
+                if (i < toppings.size() - 1) {
                     details.append(",");
                 }
             }
@@ -160,7 +161,7 @@ public class Pizza extends Menu {
         } else {
             for (int i = 0; i < sauces.size(); i++) {
                 details.append(sauces.get(i));
-                if (i < sauces.size()-1) {
+                if (i < sauces.size() - 1) {
                     details.append(", ");
 
                 }
@@ -177,7 +178,7 @@ public class Pizza extends Menu {
             for (int i = 0; i < sides.size(); i++) {
                 details.append(sides.get(i));
 
-                if (i < sides.size() -1) {
+                if (i < sides.size() - 1) {
                     details.append(", ");
                 }
             }

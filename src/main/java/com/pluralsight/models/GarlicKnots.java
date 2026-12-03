@@ -29,10 +29,13 @@ public class GarlicKnots extends Menu {
     // ==================================================
 
     // creates a readable description of the garlic knots
+    // so they appear consistently in the order summary and receipt
     public String displayDetails() {
         StringBuilder details = new StringBuilder();
 
-        details.append("Garlic Knots\n");
+        details.append("\uD83E\uDD56 Garlic Knots\n");
+
+        //retrieve and display item's price
         details.append("Price: $").append(getPrice());
 
         return details.toString();

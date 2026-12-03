@@ -62,13 +62,15 @@ public class Drink extends Menu {
     // ==================================================
 
     // create a readable description of the customer's drink
+    // to appear consistently in the summary and receipt
     public String displayDetails() {
         StringBuilder details = new StringBuilder();
 
-        details.append("Drink\n");
-        details.append("Flavor: ").append(flavor).append("\n");
-        details.append("Size: ").append(size).append("\n");
-        details.append("Price: $").append(getPrice());
+        details.append("\uD83E\uDD64 ").append(flavor).append("Drink\n");
+
+        details.append("   Size: ").append(size).append("\n");
+
+        details.append("   Price: $").append(getPrice());
 
         return details.toString();
 

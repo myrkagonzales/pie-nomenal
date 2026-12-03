@@ -111,17 +111,34 @@ public class UserInterface {
     // ==================================================
 
     // allows the customer to choose a drink size and flavor
+    // creates the drink and adds to current order
     private void addDrink(Order order) {
-        System.out.println("\n===== DRINK =====");
 
-        // display available drink sizes
+        // display the branded drink menu display
+        System.out.println(ConsoleStyles.heading("REFRESH YOURSELF"));
+
+        // ==================================================
+        //                   CHOOSE DRINK SIZE
+        // ==================================================
+
+        // display available drink sizes from drinksize enum
+        // values() keeps the menu in sync with the enum
         DrinkSize[] sizes = DrinkSize.values();
 
+        System.out.println(ConsoleStyles.section("CHOOSE YOUR SIZE"));
+
+        // Display each size in numbered option
         for (int i = 0; i < sizes.length; i++) {
-            System.out.println((i + 1) + ")" + sizes[i]);
+            System.out.println((i + 1) + ") \uD83E\uDD64 " + sizes[i]);
         }
+        // read and validate the selected option
+        // subtract 1 and array positions start at 0
         int sizeChoice = readChoice(sizes.length, false);
         DrinkSize size = sizes[sizeChoice - 1];
+
+        // ==================================================
+        //                  CHOOSE DRINK FLAVOR
+        // ==================================================
 
         // display available drink flavors
         String[] flavors = {
@@ -131,18 +148,23 @@ public class UserInterface {
                 "Fruit Punch",
                 "Water"
         };
-        System.out.println("\nChoose your beverage: ");
+        System.out.println(ConsoleStyles.section("CHOOSE YOUR FLAVOR"));
         for (int i = 0; i < flavors.length; i++) {
-            System.out.println((i + 1) + ") " + flavors[i]);
+            System.out.println((i + 1) + ") \uD83E\uDD64 " + flavors[i]);
         }
+        // Read the selected flavor and retrieve it from array
         int flavorChoice = readChoice(flavors.length, false);
         String flavor = flavors[flavorChoice - 1];
+
+        // ==================================================
+        //                  ADD DRINK TO ORDER
+        // ==================================================
 
         // create the drink and add to order
         Drink drink = new Drink(size, flavor);
         order.addItem(drink);
 
-        System.out.println("\nDrink added to your order!");
+        System.out.println(ConsoleStyles.success("Drink added to your order! \uD83E\uDD64 "));
         System.out.println(drink.displayDetails());
 
     }
@@ -206,10 +228,18 @@ public class UserInterface {
         System.out.println(ConsoleStyles.section("CHOOSE YOUR WINE"));
 
         for (int i = 0; i < wineTypes.length; i++) {
-            System.out.println((i + 1) + ") \uD83C\uDF77 " + wineTypes[i]);
+
+            String wineLabel = switch (wineTypes[i]) {
+                case ROSE -> "\uD83C\uDF77 Red Wine";
+                case WHITE -> "\uD83E\uDD42 White Wine";
+                case RED -> "\uD83C\uDF38 Rose Wine";
+            };
+
+            System.out.println((i + 1) + ") " + wineLabel);
         }
         int typeChoice = readChoice(wineTypes.length, false);
         WineType type = wineTypes[typeChoice - 1];
+
         // ==================================================
         //                   SERVING OPTIONS
         // ==================================================
@@ -220,10 +250,17 @@ public class UserInterface {
 
         System.out.println(ConsoleStyles.section("CHOOSE YOUR SERVING"));
         for (int i = 0; i < servings.length; i++) {
-            System.out.println((i + 1) + ") " + servings[i]);
+
+            String servingLabel = switch (servings[i]) {
+                case GLASS -> "\uD83C\uDF77 Glass";
+                case BOTTLE -> "\uD83C\uDF7E Bottle";
+            };
+
+            System.out.println((i + 1) + ") " + servingLabel);
         }
         int servingChoice = readChoice(servings.length, false);
         WineServing serving = servings[servingChoice - 1];
+
         // ==================================================
         //                  ADD WINE TO ORDER
         // ==================================================
@@ -489,23 +526,52 @@ public class UserInterface {
 
     // displays order details and handles confirmation or cancellation
     private boolean checkout(Order order) {
-        System.out.println("\n===== CHECKOUT =====");
+        System.out.println(ConsoleStyles.heading("ORDER CHECKOUT"));
+
+        // ==================================================
+        //                   ORDER SUMMARY
+        // ==================================================
+        // Display selected items, details and totals
+        System.out.println(ConsoleStyles.section("YOUR ORDER SUMMARY"));
         System.out.println(order.displayDetails());
 
+        // ==================================================
+        //                  ORDER VALIDATION
+        // ==================================================
+        // Order must contain one valid purchase,
+        // if not met, return to home menu
+
         if (!order.isValid()) {
-            System.out.println("This order is empty or does not meet requirements.");
-            System.out.println("Returning to the order menu.");
+            System.out.println(ConsoleStyles.error("This order is empty or does not meet requirements."));
+            System.out.println(ConsoleStyles.highlight("Returning to the order menu."));
             return false;
         }
-        System.out.println("Confirm order? (Y/N): ");
+
+        // ==================================================
+        //                CONFIRM OR CANCEL
+        // ==================================================
+        // ask for confirmation before generating a receipt
+        System.out.println(ConsoleStyles.section("FINAL CONFIRMATION"));
+
+        System.out.println(ConsoleStyles.GOLD
+                + "\nWould you like to confirm your order? (Y/N):"
+                + ConsoleStyles.RESET);
+
         String choice = pizzaScanner.nextLine();
 
+        //If the customer confirms, generate and save receipt
         if (choice.equalsIgnoreCase("Y")) {
+            System.out.println(ConsoleStyles.success("Order confirmed! Preparing your receipt... \uD83E\uDDFE"));
+
             createReceipt(order);
         } else {
+            // if customer declines, order is cancel and discards items
             order.cancel();
-            System.out.println("Order cancelled.");
+            System.out.println(ConsoleStyles.error("Your order has been cancelled."));
+
+            System.out.println(ConsoleStyles.highlight("Returning to the home screen."));
         }
+        // check out complete
         return true;
     }
 
