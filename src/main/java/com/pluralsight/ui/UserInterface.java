@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 
 import com.pluralsight.models.*;
 import com.pluralsight.util.ReceiptWriter;
+import com.pluralsight.util.ConsoleStyles;
 import com.pluralsight.util.SwarmRecommendation;
 
 import java.io.IOException;
@@ -30,22 +31,25 @@ public class UserInterface {
         boolean running = true;
 
         while (running) {
-            System.out.println("\n===== PIE-NOMENAL =====");
-            System.out.println("1) New Order");
-            System.out.println("0) Exit");
-            System.out.println("Choose an option: ");
+            System.out.println(ConsoleStyles.heading("WELCOME TO PIE-NOMENAL"));
+
+            System.out.println(ConsoleStyles.highlight("1) \uD83C\uDF55 New Order"));
+            System.out.println(ConsoleStyles.highlight("0)  \uD83D\uDEAA  Exit"));
+
+            System.out.println(ConsoleStyles.GOLD + "\nChoose an option: " + ConsoleStyles.RESET);
 
             String choice = pizzaScanner.nextLine();
+
             switch (choice) {
                 case "1":
                     startNewOrder();
                     break;
                 case "0":
                     running = false;
-                    System.out.println("Thank you for visiting PIE-NOMENAL!");
+                    System.out.println(ConsoleStyles.success("Thank you for visiting PIE-NOMENAL! ❤️"));
                     break;
                 default:
-                    System.out.println("Invalid choice. Please try again.");
+                    System.out.println(ConsoleStyles.error("Invalid choice. Please try again."));
 
             }
         }
@@ -61,15 +65,21 @@ public class UserInterface {
         boolean ordering = true;
 
         while (ordering) {
-            System.out.println("\n===== ORDER MENU =====");
-            System.out.println("1) Add Pizza");
-            System.out.println("2) Add Drink");
-            System.out.println("3) Add Garlic Knots");
-            System.out.println("4) Checkout");
-            System.out.println("5) Cancel Order");
-            System.out.println("Choose an option: ");
+            System.out.println(ConsoleStyles.heading("YOUR ORDER"));
+            System.out.println(ConsoleStyles.section("ORDER OPTIONS"));
+
+            System.out.println("1) \uD83C\uDF55 Add Pizza");
+            System.out.println("2) \uD83E\uDD64 Add Drink");
+            System.out.println("3) \uD83C\uDF77 Add Wine");
+            System.out.println("4) \uD83E\uDD56 Add Garlic Knots");
+            System.out.println("5) \uD83E\uDDFE Checkout");
+            System.out.println("6) ❌ Cancel Order");
+
+            System.out.println(ConsoleStyles.GOLD
+                    + "\nChoose an option: " + ConsoleStyles.RESET);
 
             String choice = pizzaScanner.nextLine();
+
             switch (choice) {
                 case "1":
                     addPizza(order);
@@ -78,15 +88,18 @@ public class UserInterface {
                     addDrink(order);
                     break;
                 case "3":
-                    order.addItem(new GarlicKnots());
-                    System.out.println("Garlic knots added!");
+                    addWine(order);
                     break;
                 case "4":
-                    ordering = !checkout(order);
+                    order.addItem(new GarlicKnots());
+                    System.out.println(ConsoleStyles.success("Garlic knots added to your order! \uD83E\uDD56"));
                     break;
                 case "5":
+                    ordering = !checkout(order);
+                    break;
+                case "6":
                     order.cancel();
-                    System.out.println("Order cancelled.");
+                    System.out.println(ConsoleStyles.error("Order cancelled."));
                     ordering = false;
                     break;
             }
@@ -133,13 +146,104 @@ public class UserInterface {
         System.out.println(drink.displayDetails());
 
     }
+
+    // ==================================================
+    //                     WINE MENU
+    // ==================================================
+
+    // verifies age and ID eligibility before allowing wine orders
+    private void addWine(Order order) {
+        System.out.println(ConsoleStyles.heading("PIE-NOMINAL WINE SELECTION"));
+
+        // ==================================================
+        //                   AGE VERIFICATION
+        // ==================================================
+
+        // alcohol can only be ordered by customers who are 21 and older
+        //ask the customer to confirm their age before showing wine options
+        System.out.println(ConsoleStyles.error("21+ ONLY - ALCOHOL SERVICE RESTRICTED"));
+        System.out.println("A valid government-issued photo ID is required.");
+
+        System.out.println(ConsoleStyles.GOLD
+                + "\nAre you at least 21 years old? (Y/N): "
+                + ConsoleStyles.RESET);
+
+        String ageChoice = pizzaScanner.nextLine();
+
+        // if the customer is under 21 or does not confirm their age,
+        //stop the wine ordering process and return to the order menu
+        if (!ageChoice.equalsIgnoreCase("Y")) {
+            System.out.println(ConsoleStyles.error("Wine cannot be ordered. You must be 21 or older."));
+            return;
+        }
+        // ==================================================
+        //                    ID CHECK
+        // ==================================================
+
+        //must also be able to present a valid gov. issued ID for staff to inspect
+        System.out.print(ConsoleStyles.GOLD
+                + "\nCan you present a valid government-issued photo ID "
+                + "for staff to inspect? (Y/N): "
+                + ConsoleStyles.RESET);
+        String idChoice = pizzaScanner.nextLine();
+
+        //do not allow order to continue if ID cannot be presented
+        if (!idChoice.equalsIgnoreCase("Y")) {
+            System.out.println(ConsoleStyles.error("Wine cannot be ordered without valid photo ID."));
+            return;
+        }
+        System.out.println(ConsoleStyles.success(
+                "ID presentation confirmed. Staff must inspect the ID "
+                    + "before serving alcohol."));
+        // ==================================================
+        //                    WINE VARIETY
+        // ==================================================
+
+        //retrieving all available wine selections from wine type enum
+        // red, white rose options only
+        WineType[] wineTypes = WineType.values();
+
+        System.out.println(ConsoleStyles.section("CHOOSE YOUR WINE"));
+
+        for (int i = 0; i < wineTypes.length; i++) {
+            System.out.println((i + 1) + ") \uD83C\uDF77 " + wineTypes[i]);
+        }
+        int typeChoice = readChoice(wineTypes.length, false);
+        WineType type = wineTypes[typeChoice - 1];
+        // ==================================================
+        //                   SERVING OPTIONS
+        // ==================================================
+
+        // retrieve available serving options from wine serving enum
+        // glass or bottle only
+        WineServing[] servings = WineServing.values();
+
+        System.out.println(ConsoleStyles.section("CHOOSE YOUR SERVING"));
+        for (int i = 0; i < servings.length; i++) {
+            System.out.println((i + 1) + ") " + servings[i]);
+        }
+        int servingChoice = readChoice(servings.length, false);
+        WineServing serving = servings[servingChoice - 1];
+        // ==================================================
+        //                  ADD WINE TO ORDER
+        // ==================================================
+
+        // create a wine object using customers choice and add to order
+        Wine wine = new Wine(type,serving);
+        order.addItem(wine);
+
+        System.out.println(ConsoleStyles.success("Wine added to your order! \uD83C\uDF77"));
+        System.out.println(wine.displayDetails());
+    }
+
     // ==================================================
     //                 PIZZA CUSTOMIZATION
     // ==================================================
 
     // creates and customizes one pizza
     private void addPizza(Order order) {
-        System.out.println("\n===== PIZZA CUSTOMIZATION =====");
+        System.out.println(ConsoleStyles.heading("BUILD YOUR PIZZA"));
+        System.out.println(ConsoleStyles.section("CHOOSE YOUR SIZE"));
 
         PizzaSize[] sizes = PizzaSize.values();
 
@@ -151,7 +255,7 @@ public class UserInterface {
 
         CrustType[] crusts = CrustType.values();
 
-        System.out.println("\nChoose your crust:");
+        System.out.println(ConsoleStyles.section("CHOOSE YOUR CRUST"));
         for (int i = 0; i < crusts.length; i++) {
             System.out.println((i + 1) + ") " + crusts[i]);
         }
@@ -159,7 +263,9 @@ public class UserInterface {
         int crustChoice = readChoice(crusts.length, false);
         CrustType crust = crusts[crustChoice - 1];
 
-        System.out.print("Would you like stuffed crust? (Y/N): ");
+        System.out.print(ConsoleStyles.GOLD
+                + "\n\uD83E\uDDC0 Would you like stuffed crust? (Y/N): "
+                + ConsoleStyles.RESET);
         boolean stuffedCrust = pizzaScanner.nextLine().equalsIgnoreCase("Y");
 
         Pizza pizza = new Pizza(size, crust, stuffedCrust);
@@ -171,7 +277,7 @@ public class UserInterface {
         addSauces(pizza);
         addSides(pizza);
 
-        System.out.println("\nPizza added to your order!");
+        System.out.println(ConsoleStyles.success("\nPizza added to your order! \uD83C\uDF55"));
         System.out.println(pizza.displayDetails());
 
         order.addItem(pizza);
@@ -185,17 +291,17 @@ public class UserInterface {
     private void displayRecommendations(Pizza pizza) {
         List<String> recommendations = swarmRecommendation.getRecommendations(pizza);
 
-        System.out.println("\n===== PIE-NOMENAL SMART RECOMMENDATIONS =====");
+        System.out.println(ConsoleStyles.heading("SMART RECOMMENDATIONS"));
         if (recommendations.isEmpty()) {
             System.out.println("No recommendations available yet.");
             return;
         }
-        System.out.println("You might also enjoy:");
+        System.out.println(ConsoleStyles.section("YOU MIGHT ALSO ENJOY"));
 
         for (String recommendation : recommendations) {
-            System.out.println("- " + recommendation);
+            System.out.println("✨ " + recommendation);
         }
-        System.out.println("We recommend... You choose what to add!");
+        System.out.println(ConsoleStyles.success("Our recommendation... You choice! ❤️"));
     }
 
     // ==================================================
@@ -207,11 +313,15 @@ public class UserInterface {
         boolean addingToppings = true;
 
         while (addingToppings) {
-            System.out.println("\n===== TOPPINGS =====");
-            System.out.println("1) Regular Toppings");
-            System.out.println("2) Premium Meats");
-            System.out.println("3) Premium Cheese");
-            System.out.println("0) Finish Toppings");
+            System.out.println(ConsoleStyles.heading("CHOOSE YOUR TOPPINGS"));
+            System.out.println(ConsoleStyles.section("TOPPING OPTIONS"));
+
+            System.out.println("1) \uD83E\uDD6C Regular Toppings (Included)");
+            System.out.println("2) \uD83E\uDD53 Premium Meats (Extra Charge)");
+            System.out.println("3) \uD83E\uDDC0 Premium Cheese (Extra Charge)");
+
+            System.out.println(ConsoleStyles.GOLD + "0) ✅ Finish Toppings"
+                    + ConsoleStyles.RESET);
 
             int choice = readChoice(3, true);
 
@@ -254,22 +364,25 @@ public class UserInterface {
     // add the selected topping and quantity to the pizza order
     private void selectTopping(Pizza pizza, String[] options,
                                ToppingCategory category, ToppingType type) {
-        System.out.println("\nChoose a topping:");
+
+        System.out.println(ConsoleStyles.section("SELECT YOUR TOPPING"));
 
         for (int i = 0; i < options.length; i++) {
             System.out.println((i + 1) + ") " + options[i]);
         }
         int choice = readChoice(options.length, false);
-        System.out.print("How many portions of "
+        System.out.print(ConsoleStyles.GOLD
+                + "\nHow many portions of "
                 + options[choice - 1]
-                + " would you like? (1 = regular, 2 = extra):");
+                + " would you like? (1 = regular, 2 = extra): "
+                + ConsoleStyles.RESET);
 
         int quantity = readPositiveNumber();
 
         Topping topping = new Topping(options[choice - 1], category, type, quantity);
 
         pizza.addTopping(topping);
-        System.out.println("Topping added!");
+        System.out.println(ConsoleStyles.success("Topping added! \uD83C\uDF55"));
     }
 
     // ==================================================
@@ -282,19 +395,20 @@ public class UserInterface {
         boolean addingSauces = true;
 
         while (addingSauces) {
-            System.out.println("\n===== SAUCES =====");
+            System.out.println(ConsoleStyles.heading("CHOOSE YOUR SAUCES"));
 
             for (int i = 0; i < sauces.length; i++) {
                 System.out.println((i + 1) + ")" + sauces[i]);
             }
-            System.out.println("0) Finish Sauces");
+            System.out.println(ConsoleStyles.GOLD + "0) ✅ Finish Sauces"
+                    + ConsoleStyles.RESET);
 
             int choice = readChoice(sauces.length, true);
             if (choice == 0) {
                 addingSauces = false;
             } else {
                 pizza.addSauce(sauces[choice - 1]);
-                System.out.println("Sauce added!");
+                System.out.println(ConsoleStyles.success("Sauce added! \uD83C\uDF45"));
             }
         }
     }
@@ -309,12 +423,13 @@ public class UserInterface {
         boolean addingSides = true;
 
         while (addingSides) {
-            System.out.println("\n===== SIDES =====");
+            System.out.println(ConsoleStyles.heading("CHOOSE YOUR SIDES"));
 
             for (int i = 0; i < sides.length; i++) {
                 System.out.println((i + 1) + ") " + sides[i]);
             }
-            System.out.println("0) Finish Sides");
+            System.out.println(ConsoleStyles.GOLD + "0) ✅ Finish Sides"
+                    + ConsoleStyles.RESET);
 
             int choice = readChoice(sides.length, true);
 
@@ -322,7 +437,7 @@ public class UserInterface {
                 addingSides = false;
             } else {
                 pizza.addSide(sides[choice - 1]);
-                System.out.println(sides[choice - 1] + " added!");
+                System.out.println(ConsoleStyles.success(sides[choice - 1] + " added! \uD83E\uDDC0"));
             }
         }
 

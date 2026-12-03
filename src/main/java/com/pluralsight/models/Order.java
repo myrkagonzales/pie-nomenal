@@ -63,7 +63,7 @@ public class Order {
         for (Menu menu : items) {
             if (menu instanceof Pizza) {
                 hasPizza = true;
-            } else if (menu instanceof Drink) {
+            } else if (menu instanceof Drink || menu instanceof Wine) {
                 hasDrink = true;
             } else if (menu instanceof GarlicKnots) {
                 hasGarlicKnots = true;
@@ -92,21 +92,26 @@ public class Order {
             } else if (menu instanceof Drink) {
                 Drink drink = (Drink) menu;
                 details.append(drink.displayDetails());
-            } else if (menu instanceof GarlicKnots) {
-                GarlicKnots garlicKnots = (GarlicKnots) menu;
-                details.append(garlicKnots.displayDetails());
-            } else {
-                //display the name and price of other menu items
-                details.append(menu.getClass().getSimpleName());
-                details.append(" - $");
-                details.append(menu.getPrice());
+            } else if (menu instanceof Wine) {
+                Wine wine = (Wine) menu;
+                details.append("\uD83C\uDF77 ");
+                details.append(wine.displayDetails());
+        } else if (menu instanceof GarlicKnots) {
+                    GarlicKnots garlicKnots = (GarlicKnots) menu;
+                    details.append(garlicKnots.displayDetails());
+                } else {
+                    //display the name and price of other menu items
+                    details.append(menu.getClass().getSimpleName());
+                    details.append(" - $");
+                    details.append(menu.getPrice());
+                }
+                details.append("\n--------------------------\n");
             }
-            details.append("\n--------------------------\n");
-        }
-        // display complete order total
-        details.append("Total: $");
-        details.append(calculateTotal());
+            // display complete order total
+            details.append("Total: $");
+            details.append(calculateTotal());
 
-        return details.toString();
+            return details.toString();
+        }
     }
-}
+
