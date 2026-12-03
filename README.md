@@ -29,9 +29,5 @@ pie-nomenal/
 
 
 
-![Pie-Nomenal Console Preview](Screenshot 2026-12-03 141439.png)
-
-
-
 
 
