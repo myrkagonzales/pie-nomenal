@@ -1,18 +1,56 @@
+---
+title: "🍕 PIE-NOMENAL - Architecture"
+---
+
 classDiagram
+    direction TB
+    %% 🍕 PIE-NOMENAL ARCHITECTURE
+
+    class Application {
+        +main(String[] args) void
+    }
+
+    class UserInterface {
+        -Scanner pizzaScanner
+        -ReceiptWriter receiptWriter
+        -SwarmRecommendation swarmRecommendation
+        +display() void
+        -startNewOrder() void
+        -addPizza(Order order) void
+        -addDrink(Order order) void
+        -addToppings(Pizza pizza) void
+        -addSauces(Pizza pizza) void
+        -addSides(Pizza pizza) void
+        -displayRecommendations(Pizza pizza) void
+        -checkout(Order order) boolean
+        -createReceipt(Order order) void
+    }
+
+    class Menu {
+        <<abstract>>
+        +getPrice()* BigDecimal
+    }
     class Pizza {
         -PizzaSize size
         -CrustType crustType
         -boolean stuffedCrust
         -List~Topping~ toppings
         -List~Sauce~ sauces
+        -List~String~ sides
         +getPrice() BigDecimal
         +getBasePrice() BigDecimal
+        +addTopping(Topping topping) void
+        +addSauce(Sauce sauce) void
+        +addSide (String side) void
+        +getSides() List~String~
+        +displayDetails() String
  }
 
  class Drink {
      -DrinkSize size
      -String flavor
      +getPrice() BigDecimal
+     +displayDetails() String
  }
 
  class GarlicKnots {
@@ -21,11 +59,11 @@ classDiagram
 
  class Order {
      -List~MenuItem~ items
-     +addItem(MenuItem item) void
+     +addItem(Menu menu) void
+     +getItems() List~Menu~
      +calculateTotal() BigDecimal
      +displayDetails() void
      +isValid() boolean
-     +checkout() void
      +cancel() void
  }
 
@@ -37,8 +75,51 @@ class Topping {
     -ToppingType type
 
 }
+    class Receipt {
+        -Order order
+        +generateText() String
+        +getCreatedAt() LocalDateTime
+        +getOrder() Order
+        -LocalDateTime createdAt
+    }
+    class ReceiptWriter {
+        +saveReceipt(Receipt receipt) void
+    }
+    class SwarmRecommendation {
+        +getRecommendations(Pizza pizza) List~String~
+    }
+    class PizzaSize {
+        <<enumeration>>
+        PERSONAL
+        MEDIUM
+        LARGE
+    }
+    class CrustType {
+        <<enumeration>>
+        THIN
+        REGULAR
+        THICK
+        CAULIFLOWER
+    }
+    class DrinkSize {
+        <<enumeration>>
+        SMALL
+        MEDIUM
+        LARGE
+    }
+    class ToppingCategory {
+        <<enumeration>>
+        REGULAR
+        PREMIUM
+    }
 
-class Sauce {
+    class ToppingType {
+        <<enumeration>>
+        MEAT
+        CHEESE
+        OTHER
+    }
+    class Sauce {
     <<enumeration>>
     MARINARA
     ALFREDO
@@ -47,71 +128,57 @@ class Sauce {
     BUFFALO
     OLIVE_OIL
 }
+%% Inheritance
+    MenuItem <|-- Pizza
+    MenuItem <|-- Drink
+    MenuItem <|-- GarlicKnots
 
-class PizzaSize {
-    <<enumeration>>
-    PERSONAL
-    MEDIUM
-    LARGE
-}
-
-class CrustType {
-    <<enumeration>>
-    THIN
-    REGULAR
-    THICK
-    CAULIFLOWER
-}
-
-class DrinkSize {
-    <<enumeration>>
-    SMALL
-    MEDIUM
-    LARGE
- }
-
-
- class ToppingCategory {
-     <<enumeration>>
-     REGULAR
-     PREMIUM
- }
-
- class ToppingType {
-     <<enumeration>>
-     MEAT
-     CHEESE
-     OTHER
- }
-
- class Receipt {
-     -Order order
-     +generateText() String
-     +saveToFile() void
-     -LocalDateTime createdAt
- }
- class MenuItem {
-     <<abstract>>
-     +getPrice() BigDecimal
- }
-
+%% Model relationships
+ Order "1" --> "0..*" Menu : contains
  Pizza "1" --> "0..*" Topping : has
  Pizza --> Sauce : selects
  Pizza --> PizzaSize : has size
  Pizza --> CrustType : has crust
-
  Drink --> DrinkSize : has size
-
  Topping --> ToppingCategory : has category
  Topping --> ToppingType : has type
-
  Receipt --> Order : records
 
-MenuItem <|-- Pizza
-MenuItem <|-- Drink
-MenuItem <|-- GarlicKnots
+ %% Application relationships
+ Application ..> UserInterface : starts
+ UserInterface ..> Order : manages
+ UserInterface ..> ReceiptWriter : saves receipts
+ UserInterface ..> SwarmRecommendation : requests suggestions
+ SwarmRecommendation ..> Pizza : analyzes
+ ReceiptWriter ..> Receipt : writes
 
-Order "1" --> "0..*" MenuItem : contains
+ %% 🎨 Color theme
+%% Models - blue borders
+    style Menu fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+    style Pizza fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+    style Drink fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+    style GarlicKnots fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+    style Order fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+    style Topping fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+    style Receipt fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+
+%% UI - green border
+    style Application fill:#FFFFFF,stroke:#39845A,stroke-width:2px,color:#111111
+    style UserInterface fill:#FFFFFF,stroke:#39845A,stroke-width:2px,color:#111111
+
+%% Utilities - purple borders
+    style ReceiptWriter fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+    style SwarmRecommendation fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+
+%% Enums - orange borders
+    style PizzaSize fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style CrustType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style DrinkSize fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style ToppingCategory fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style ToppingType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style Sauce fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+
+
 
 
 
