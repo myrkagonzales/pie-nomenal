@@ -29,7 +29,7 @@ public class ConsoleStyles {
     public static String heading(String title) {
         return "\n" + GOLD + BOLD
                 + "╔══════════════════════════════════════════╗\n"
-                + "          🍕 " + title + " 🍷\n"
+                + "       🍕 " + title + " 🍷       \n"
                 + "╚══════════════════════════════════════════╝"
                 + RESET + "\n";
     }
