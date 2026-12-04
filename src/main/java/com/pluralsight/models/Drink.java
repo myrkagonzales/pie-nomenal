@@ -10,7 +10,7 @@ public class Drink extends Menu {
     // ==================================================
 
     // stores drinks size and flavor
-    private DrinkSize size;
+    private String size;
     private String flavor;
 
     // ==================================================
@@ -18,7 +18,7 @@ public class Drink extends Menu {
     // ==================================================
 
     // constructor that will create a drink with its selected size and flavor
-    public Drink(DrinkSize size, String flavor) {
+    public Drink(String size, String flavor) {
         this.size = size;
         this.flavor = flavor;
     }
@@ -27,11 +27,11 @@ public class Drink extends Menu {
     //                GETTERS AND SETTERS
     // ==================================================
 
-    public DrinkSize getSize() {
+    public String getSize() {
         return size;
     }
 
-    public void setSize(DrinkSize size) {
+    public void setSize(String size) {
         this.size = size;
     }
 
@@ -50,11 +50,15 @@ public class Drink extends Menu {
     // returns the drink price on its size
     @Override
     public BigDecimal getPrice() {
-        return switch (size) {
-            case SMALL -> new BigDecimal("2.00");
-            case MEDIUM -> new BigDecimal("2.50");
-            case LARGE -> new BigDecimal("3.00");
-        };
+        if (DrinkSize.SMALL.equals(size)) {
+            return new BigDecimal("2.00");
+        } else if (DrinkSize.MEDIUM.equals(size)) {
+            return new BigDecimal("2.50");
+        } else if (DrinkSize.LARGE.equals(size)) {
+            return new BigDecimal("3.00");
+        } else {
+            throw new IllegalArgumentException("Invalid drink size");
+        }
     }
 
     // ==================================================
