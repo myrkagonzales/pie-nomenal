@@ -120,17 +120,6 @@ class Topping {
         GLASS
         BOTTLE
     }
-    class WineType {
-        <<enumeration>>
-        RED
-        WHITE
-        ROSE
-    }
-    class WineServing {
-        <<enumeration>>
-        GLASS
-        BOTTLE
-    }
     class DrinkSize {
         <<enumeration>>
         SMALL
@@ -171,8 +160,6 @@ class Topping {
  Pizza --> PizzaSize : has size
  Pizza --> CrustType : has crust
  Drink --> DrinkSize : has size
- Wine --> WineType : has type
- Wine --> WineServing : has serving
  Wine --> WineType : has type
  Wine --> WineServing : has serving
  Topping --> ToppingCategory : has category
