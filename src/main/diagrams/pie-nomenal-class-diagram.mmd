@@ -21,11 +21,11 @@ classDiagram
         -addSauces(Pizza pizza) void
         -addSides(Pizza pizza) void
         -displayRecommendations(Pizza pizza) void
-        -checkout(Order order) boolean
-        -createReceipt(Order order) void
         -selectTopping(Pizza pizza, String[] options, String category, String type) void
         -readChoice(int maximum, boolean allowZero) int
         -readPositiveNumber() int
+        -checkout(Order order) boolean
+        -createReceipt(Order order) void
     }
     class Menu {
         <<abstract>>
@@ -43,6 +43,14 @@ classDiagram
         +setSize(String size) void
         +getCrustType() String
         +setCrustType(String crustType) void
+        +isStuffedCrust() boolean
+        +setStuffedCrust(boolean stuffedCrust) void
+        +getToppings() List~Topping~
+        +addTopping(Topping topping) void
+        +getSauces() List~String~
+        +addSauce(String sauce) void
+        +getSides() List~String~
+        +addSide(String side) void
         +getBasePrice() BigDecimal
         +getPrice() BigDecimal
         +displayDetails() String
@@ -78,10 +86,10 @@ classDiagram
         -List~Menu~ items
         +addItem(Menu menu) void
         +getItems() List~Menu~
-        +calculateTotal() BigDecimal
-        +displayDetails() String
-        +isValid() boolean
         +cancel() void
+        +calculateTotal() BigDecimal
+        +isValid() boolean
+        +displayDetails() String
     }
     class Topping {
         -String name
@@ -90,8 +98,11 @@ classDiagram
         -int quantity
         +Topping(String name, String category, String type, int quantity)
         +getName() String
+        +setName(String name) void
         +getCategory() String
+        +setCategory(String category) void
         +getType() String
+        +setType(String type) void
         +getQuantity() int
         +setQuantity(int quantity) void
         +addExtraPortion() void
@@ -112,6 +123,50 @@ classDiagram
         +getRecommendations(Pizza pizza) List~String~
     }
 
+    %% String constant holder classes (not enums)
+    class PizzaSize {
+        +String PERSONAL$
+        +String MEDIUM$
+        +String LARGE$
+    }
+    class CrustType {
+        +String THIN$
+        +String REGULAR$
+        +String THICK$
+        +String CAULIFLOWER$
+    }
+    class DrinkSize {
+        +String SMALL$
+        +String MEDIUM$
+        +String LARGE$
+    }
+    class ToppingCategory {
+        +String REGULAR$
+        +String PREMIUM$
+    }
+    class ToppingType {
+        +String MEAT$
+        +String CHEESE$
+        +String OTHER$
+    }
+    class Sauce {
+        +String MARINARA$
+        +String ALFREDO$
+        +String PESTO$
+        +String BBQ$
+        +String BUFFALO$
+        +String OLIVE_OIL$
+    }
+    class WineType {
+        +String RED$
+        +String WHITE$
+        +String ROSE$
+    }
+    class WineServing {
+        +String GLASS$
+        +String BOTTLE$
+    }
+
     Menu <|-- Pizza
     Menu <|-- Drink
     Menu <|-- GarlicKnots
@@ -123,6 +178,14 @@ classDiagram
     UserInterface ..> Order : manages
     UserInterface ..> ReceiptWriter : saves receipts
     UserInterface ..> SwarmRecommendation : requests suggestions
+    UserInterface ..> PizzaSize : uses constants
+    UserInterface ..> CrustType : uses constants
+    UserInterface ..> DrinkSize : uses constants
+    UserInterface ..> ToppingCategory : uses constants
+    UserInterface ..> ToppingType : uses constants
+    UserInterface ..> Sauce : uses constants
+    UserInterface ..> WineType : uses constants
+    UserInterface ..> WineServing : uses constants
     SwarmRecommendation ..> Pizza : analyzes
     ReceiptWriter ..> Receipt : writes
 
@@ -138,3 +201,11 @@ classDiagram
     style UserInterface fill:#FFFFFF,stroke:#39845A,stroke-width:2px,color:#111111
     style ReceiptWriter fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
     style SwarmRecommendation fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+    style PizzaSize fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+    style CrustType fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+    style DrinkSize fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+    style ToppingCategory fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+    style ToppingType fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+    style Sauce fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+    style WineType fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
+    style WineServing fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
