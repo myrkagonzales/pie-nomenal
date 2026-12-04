@@ -32,19 +32,19 @@ classDiagram
         +getPrice()* BigDecimal
     }
     class Pizza {
-        -PizzaSize size
-        -CrustType crustType
-        -boolean stuffedCrust
-        -List~Topping~ toppings
-        -List~Sauce~ sauces
-        -List~String~ sides
-        +getPrice() BigDecimal
-        +getBasePrice() BigDecimal
-        +addTopping(Topping topping) void
-        +addSauce(Sauce sauce) void
-        +addSide (String side) void
-        +getSides() List~String~
-        +displayDetails() String
+        - size: PizzaSize
+        - crustType: CrustType
+        - stuffedCrust: boolean
+        - toppings: List<Topping>
+        - sauces: List<Sauce>
+        - sides: List<String>
+        + getBasePrice(): BigDecimal
+        + getPrice(): BigDecimal
+        + addTopping(topping: Topping): void
+        + addSauce(sauce: Sauce): void
+        + addSide(side: String): void
+        + displayDetails(): String
+
  }
 
  class Drink {
