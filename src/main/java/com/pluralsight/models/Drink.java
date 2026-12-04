@@ -66,7 +66,7 @@ public class Drink extends Menu {
     public String displayDetails() {
         StringBuilder details = new StringBuilder();
 
-        details.append("\uD83E\uDD64 ").append(flavor).append("Drink\n");
+        details.append("\uD83E\uDD64 ").append(flavor).append(" Drink\n");
 
         details.append("   Size: ").append(size).append("\n");
 
