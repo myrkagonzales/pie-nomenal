@@ -230,9 +230,9 @@ public class UserInterface {
         for (int i = 0; i < wineTypes.length; i++) {
 
             String wineLabel = switch (wineTypes[i]) {
-                case ROSE -> "\uD83C\uDF77 Red Wine";
+                case RED -> "\uD83C\uDF77 Red Wine";
                 case WHITE -> "\uD83E\uDD42 White Wine";
-                case RED -> "\uD83C\uDF38 Rose Wine";
+                case ROSE -> "\uD83C\uDF38 Rose Wine";
             };
 
             System.out.println((i + 1) + ") " + wineLabel);
@@ -375,13 +375,14 @@ public class UserInterface {
                 case 2:
                     String[] meats = {
                             "Pepperoni", "Sausage", "Bacon",
-                            "Ham", "Chicken"
+                            "Ham", "Chicken", "Meatball"
                     };
                     selectTopping(pizza, meats, ToppingCategory.PREMIUM, ToppingType.MEAT);
                     break;
                 case 3:
                     String[] cheeses = {
-                            "Mozzarella", "Cheddar", "Feta", "Provolone"
+                            "Mozzarella", "Parmesan", "Ricotta", "Goat Cheese",
+                            "Feta", "Cheddar", "Provolone"
                     };
                     selectTopping(pizza, cheeses,
                             ToppingCategory.PREMIUM, ToppingType.CHEESE);
