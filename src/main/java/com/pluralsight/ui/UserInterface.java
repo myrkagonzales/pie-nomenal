@@ -121,9 +121,8 @@ public class UserInterface {
         //                   CHOOSE DRINK SIZE
         // ==================================================
 
-        // display available drink sizes from drink size enum
-        // values() keeps the menu in sync with the enum
-        DrinkSize[] sizes = DrinkSize.values();
+        // available drink sizes
+        String[] sizes = {DrinkSize.SMALL, DrinkSize.MEDIUM, DrinkSize.LARGE};
 
         System.out.println(ConsoleStyles.section("CHOOSE YOUR SIZE"));
 
@@ -134,7 +133,7 @@ public class UserInterface {
         // read and validate the selected option
         // subtract 1 and array positions start at 0
         int sizeChoice = readChoice(sizes.length, false);
-        DrinkSize size = sizes[sizeChoice - 1];
+        String size = sizes[sizeChoice - 1];
 
         // ==================================================
         //                  CHOOSE DRINK FLAVOR
@@ -221,45 +220,48 @@ public class UserInterface {
         //                    WINE VARIETY
         // ==================================================
 
-        //retrieving all available wine selections from wine type enum
-        // red, white rose options only
-        WineType[] wineTypes = WineType.values();
+        // available wine selections
+        String[] wineTypes = {WineType.RED, WineType.WHITE, WineType.ROSE};
 
         System.out.println(ConsoleStyles.section("CHOOSE YOUR WINE"));
 
         for (int i = 0; i < wineTypes.length; i++) {
 
-            String wineLabel = switch (wineTypes[i]) {
-                case RED -> "\uD83C\uDF77 Red Wine";
-                case WHITE -> "\uD83E\uDD42 White Wine";
-                case ROSE -> "\uD83C\uDF38 Rose Wine";
-            };
+            String wineLabel;
+            if (WineType.RED.equals(wineTypes[i])) {
+                wineLabel = "\uD83C\uDF77 Red Wine";
+            } else if (WineType.WHITE.equals(wineTypes[i])) {
+                wineLabel = "\uD83E\uDD42 White Wine";
+            } else {
+                wineLabel = "\uD83C\uDF38 Rose Wine";
+            }
 
             System.out.println((i + 1) + ") " + wineLabel);
         }
         int typeChoice = readChoice(wineTypes.length, false);
-        WineType type = wineTypes[typeChoice - 1];
+        String type = wineTypes[typeChoice - 1];
 
         // ==================================================
         //                   SERVING OPTIONS
         // ==================================================
 
-        // retrieve available serving options from wine serving enum
-        // glass or bottle only
-        WineServing[] servings = WineServing.values();
+        // available serving options
+        String[] servings = {WineServing.GLASS, WineServing.BOTTLE};
 
         System.out.println(ConsoleStyles.section("CHOOSE YOUR SERVING"));
         for (int i = 0; i < servings.length; i++) {
 
-            String servingLabel = switch (servings[i]) {
-                case GLASS -> "\uD83C\uDF77 Glass";
-                case BOTTLE -> "\uD83C\uDF7E Bottle";
-            };
+            String servingLabel;
+            if (WineServing.GLASS.equals(servings[i])) {
+                servingLabel = "\uD83C\uDF77 Glass";
+            } else {
+                servingLabel = "\uD83C\uDF7E Bottle";
+            }
 
             System.out.println((i + 1) + ") " + servingLabel);
         }
         int servingChoice = readChoice(servings.length, false);
-        WineServing serving = servings[servingChoice - 1];
+        String serving = servings[servingChoice - 1];
 
         // ==================================================
         //                  ADD WINE TO ORDER
@@ -294,7 +296,10 @@ public class UserInterface {
         int sizeChoice = readChoice(sizes.length, false);
         String size = sizes[sizeChoice - 1];
 
-        CrustType[] crusts = CrustType.values();
+        String[] crusts = {
+                CrustType.THIN, CrustType.REGULAR,
+                CrustType.THICK, CrustType.CAULIFLOWER
+        };
 
         System.out.println(ConsoleStyles.section("CHOOSE YOUR CRUST"));
         for (int i = 0; i < crusts.length; i++) {
@@ -302,7 +307,7 @@ public class UserInterface {
         }
 
         int crustChoice = readChoice(crusts.length, false);
-        CrustType crust = crusts[crustChoice - 1];
+        String crust = crusts[crustChoice - 1];
 
         System.out.print(ConsoleStyles.GOLD
                 + "\n\uD83E\uDDC0 Would you like stuffed crust? (Y/N): "
@@ -405,7 +410,7 @@ public class UserInterface {
 
     // add the selected topping and quantity to the pizza order
     private void selectTopping(Pizza pizza, String[] options,
-                               ToppingCategory category, ToppingType type) {
+                               String category, String type) {
 
         System.out.println(ConsoleStyles.section("SELECT YOUR TOPPING"));
 
@@ -433,7 +438,10 @@ public class UserInterface {
 
     // allows the customer to select sauces
     private void addSauces(Pizza pizza) {
-        Sauce[] sauces = Sauce.values();
+        String[] sauces = {
+                Sauce.MARINARA, Sauce.ALFREDO, Sauce.PESTO,
+                Sauce.BBQ, Sauce.BUFFALO, Sauce.OLIVE_OIL
+        };
         boolean addingSauces = true;
 
         while (addingSauces) {
