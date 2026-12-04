@@ -1,12 +1,7 @@
 package com.pluralsight.models;
 
-
-// ==================================================
-//                    WINE VARIETIES
-// ==================================================
-
-public enum WineType {
-    RED,
-    WHITE,
-    ROSE
+public class WineType {
+    public static final String RED = "RED";
+    public static final String WHITE = "WHITE";
+    public static final String ROSE = "ROSE";
 }
