@@ -1,7 +1,7 @@
 package com.pluralsight.models;
 
-public enum DrinkSize {
-    SMALL,
-    MEDIUM,
-    LARGE
+public class DrinkSize {
+    public static final String SMALL = "SMALL";
+    public static final String MEDIUM = "MEDIUM";
+    public static final String LARGE = "LARGE";
 }
