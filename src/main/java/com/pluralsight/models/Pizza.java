@@ -14,12 +14,12 @@ public class Pizza extends Menu {
 
     // Stores pizza size, crust and stuffed crust selection
     private String size;
-    private CrustType crustType;
+    private String crustType;
     private boolean stuffedCrust;
 
     // Stores the topping and sauce selected for this pizza order
     private List<Topping> toppings = new ArrayList<>();
-    private List<Sauce> sauces = new ArrayList<>();
+    private List<String> sauces = new ArrayList<>();
     private List<String> sides = new ArrayList<>();
 
     // ==================================================
@@ -27,7 +27,7 @@ public class Pizza extends Menu {
     // ==================================================
 
     // creates pizza with its selected size, crust, and stuffed crust option
-    public Pizza(String size, CrustType crustType, boolean stuffedCrust) {
+    public Pizza(String size, String crustType, boolean stuffedCrust) {
         this.size = size;
         this.crustType = crustType;
         this.stuffedCrust = stuffedCrust;
@@ -45,11 +45,11 @@ public class Pizza extends Menu {
         this.size = size;
     }
 
-    public CrustType getCrustType() {
+    public String getString() {
         return crustType;
     }
 
-    public void setCrustType(CrustType crustType) {
+    public void setString(String crustType) {
         this.crustType = crustType;
     }
 
@@ -74,12 +74,12 @@ public class Pizza extends Menu {
         toppings.add(topping);
     }
 
-    public List<Sauce> getSauces() {
+    public List<String> getSauces() {
         return sauces;
     }
 
     // adding sauces to pizza
-    public void addSauce(Sauce sauce) {
+    public void addSauce(String sauce) {
         sauces.add(sauce);
     }
 
