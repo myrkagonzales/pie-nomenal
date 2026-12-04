@@ -1,7 +1,7 @@
 package com.pluralsight.models;
 
-public enum ToppingType {
-    MEAT,
-    CHEESE,
-    OTHER
+public class ToppingType {
+    public static final String MEAT = "MEAT";
+    public static final String CHEESE = "CHEESE";
+    public static final String OTHER = "OTHER";
 }
