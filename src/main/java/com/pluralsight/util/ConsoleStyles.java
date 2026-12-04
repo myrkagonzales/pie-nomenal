@@ -27,10 +27,15 @@ public class ConsoleStyles {
 
     // Displays a decorative restaurant heading
     public static String heading(String title) {
+        int width = 44;
+        String heading = "🍕 " + title + " 🍷";
+
+        int spaces = (width - heading.length()) / 2;
+
         return "\n" + GOLD + BOLD
-                + "╔══════════════════════════════════════════╗\n"
-                + "       🍕 " + title + " 🍷       \n"
-                + "╚══════════════════════════════════════════╝"
+                + "╔════════════════════════════════════════════╗\n"
+                + " ".repeat(spaces) + heading + "\n"
+                + "╚════════════════════════════════════════════╝"
                 + RESET + "\n";
     }
 
