@@ -1,6 +1,6 @@
 package com.pluralsight.models;
 
-public enum ToppingCategory {
-    REGULAR,
-    PREMIUM
+public class ToppingCategory {
+    public static final String REGULAR = "REGULAR";
+    public static final String PREMIUM = "PREMIUM";
 }
