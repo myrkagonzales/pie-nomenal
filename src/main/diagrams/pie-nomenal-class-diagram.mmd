@@ -57,7 +57,14 @@ classDiagram
      +getPrice() BigDecimal
  }
 
- class Wine {\n     -WineType type\n     -WineServing serving\n     +getPrice() BigDecimal\n     +displayDetails() String\n }\n\n class Order {
+ class Wine {
+     -WineType type
+     -WineServing serving
+     +getPrice() BigDecimal
+     +displayDetails() String
+ }
+
+ class Order {
      -List~Menu~ items
      +addItem(Menu menu) void
      +getItems() List~Menu~
@@ -132,6 +139,7 @@ class Topping {
     Menu <|-- Pizza
     Menu <|-- Drink
     Menu <|-- GarlicKnots
+    Menu <|-- Wine
 
 %% Model relationships
  Order "1" --> "0..*" Menu : contains
