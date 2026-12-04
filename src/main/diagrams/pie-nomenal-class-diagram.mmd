@@ -4,7 +4,7 @@ title: "🍕 PIE-NOMENAL - Architecture"
 
 classDiagram
     direction TB
-    %% 🍕 PIE-NOMENAL ARCHITECTURE
+%% 🍕 PIE-NOMENAL ARCHITECTURE
 
     class Application {
         +main(String[] args) void
@@ -25,6 +25,9 @@ classDiagram
         -displayRecommendations(Pizza pizza) void
         -checkout(Order order) boolean
         -createReceipt(Order order) void
+        -selectTopping(Pizza pizza, String[] options, ToppingCategory category, ToppingType type) void
+        -readChoice(int max, boolean allowBack) int
+        -readPositiveNumber() int
     }
 
     class Menu {
@@ -32,64 +35,93 @@ classDiagram
         +getPrice()* BigDecimal
     }
     class Pizza {
-        - size: PizzaSize
-        - crustType: CrustType
-        - stuffedCrust: boolean
-        - toppings: List<Topping>
-        - sauces: List<Sauce>
-        - sides: List<String>
-        + getBasePrice(): BigDecimal
-        + getPrice(): BigDecimal
-        + addTopping(topping: Topping): void
-        + addSauce(sauce: Sauce): void
-        + addSide(side: String): void
-        + displayDetails(): String
+        -PizzaSize size
+        -CrustType crustType
+        -boolean stuffedCrust
+        -List~Topping~ toppings
+        -List~Sauce~ sauces
+        -List~String~ sides
+        +getSize() PizzaSize
+        +setSize(PizzaSize size) void
+        +getCrustType() CrustType
+        +setCrustType(CrustType crustType) void
+        +isStuffedCrust() boolean
+        +setStuffedCrust(boolean stuffedCrust) void
+        +getToppings() List~Topping~
+        +addTopping(Topping topping) void
+        +getSauces() List~Sauce~
+        +addSauce(Sauce sauce) void
+        +getSides() List~String~
+        +addSide(String side) void
+        +getBasePrice() BigDecimal
+        +getPrice() BigDecimal
+        +displayDetails() String
+    }
 
- }
+    class Drink {
+        -DrinkSize size
+        -String flavor
+        +Drink(DrinkSize size, String flavor)
+        +getSize() DrinkSize
+        +setSize(DrinkSize size) void
+        +getFlavor() String
+        +setFlavor(String flavor) void
+        +getPrice() BigDecimal
+        +displayDetails() String
+    }
 
- class Drink {
-     -DrinkSize size
-     -String flavor
-     +getPrice() BigDecimal
-     +displayDetails() String
- }
+    class GarlicKnots {
+        +GarlicKnots()
+        +getPrice() BigDecimal
+        +displayDetails() String
+    }
 
- class GarlicKnots {
-     +getPrice() BigDecimal
-     +displayDetails() String
- }
+    class Wine {
+        -WineType type
+        -WineServing serving
+        +Wine(WineType type, WineServing serving)
+        +getType() WineType
+        +setType(WineType type) void
+        +getServing() WineServing
+        +setServing(WineServing serving) void
+        +getPrice() BigDecimal
+        +displayDetails() String
+    }
 
- class Wine {
-     -WineType type
-     -WineServing serving
-     +getPrice() BigDecimal
-     +displayDetails() String
- }
+    class Order {
+        -List~Menu~ items
+        +addItem(Menu menu) void
+        +getItems() List~Menu~
+        +calculateTotal() BigDecimal
+        +displayDetails() String
+        +isValid() boolean
+        +cancel() void
+    }
 
- class Order {
-     -List~Menu~ items
-     +addItem(Menu menu) void
-     +getItems() List~Menu~
-     +calculateTotal() BigDecimal
-     +displayDetails() String
-     +isValid() boolean
-     +cancel() void
- }
-
-class Topping {
-    -String name
-    -ToppingCategory category
-    +getPrice(PizzaSize size) BigDecimal
-    -int quantity
-    -ToppingType type
-
-}
+    class Topping {
+        -String name
+        -ToppingCategory category
+        -ToppingType type
+        -int quantity
+        +Topping(String name, ToppingCategory category, ToppingType type, int quantity)
+        +getName() String
+        +setName(String name) void
+        +getCategory() ToppingCategory
+        +setCategory(ToppingCategory category) void
+        +getType() ToppingType
+        +setType(ToppingType type) void
+        +getQuantity() int
+        +setQuantity(int quantity) void
+        +addExtraPortion() void
+        +getPrice(PizzaSize size) BigDecimal
+    }
     class Receipt {
         -Order order
-        +generateText() String
-        +getCreatedAt() LocalDateTime
-        +getOrder() Order
         -LocalDateTime createdAt
+        +Receipt(Order order)
+        +getOrder() Order
+        +getCreatedAt() LocalDateTime
+        +generateText() String
     }
     class ReceiptWriter {
         +saveReceipt(Receipt receipt) void
@@ -140,72 +172,66 @@ class Topping {
         OTHER
     }
     class Sauce {
-    <<enumeration>>
-    MARINARA
-    ALFREDO
-    PESTO
-    BBQ
-    BUFFALO
-    OLIVE_OIL
-}
+        <<enumeration>>
+        MARINARA
+        ALFREDO
+        PESTO
+        BBQ
+        BUFFALO
+        OLIVE_OIL
+    }
 %% Inheritance
     Menu <|-- Pizza
     Menu <|-- Drink
     Menu <|-- GarlicKnots
     Menu <|-- Wine
-
 %% Model relationships
- Order "1" --> "0..*" Menu : contains
- Pizza "1" --> "0..*" Topping : has
- Pizza --> Sauce : selects
- Pizza --> PizzaSize : has size
- Pizza --> CrustType : has crust
- Drink --> DrinkSize : has size
- Wine --> WineType : has type
- Wine --> WineServing : has serving
- Topping --> ToppingCategory : has category
- Topping --> ToppingType : has type
- Receipt --> Order : records
-
- %% Application relationships
- Application ..> UserInterface : starts
- UserInterface ..> Order : manages
- UserInterface ..> ReceiptWriter : saves receipts
- UserInterface ..> SwarmRecommendation : requests suggestions
- SwarmRecommendation ..> Pizza : analyzes
- ReceiptWriter ..> Receipt : writes
-
- %% 🎨 Color theme
+    Order "1" --> "0..*" Menu: contains
+    Pizza "1" --> "0..*" Topping: has
+    Pizza --> Sauce: selects
+    Pizza --> PizzaSize: has size
+    Pizza --> CrustType: has crust
+    Drink --> DrinkSize: has size
+    Wine --> WineType: has type
+    Wine --> WineServing: has serving
+    Topping --> ToppingCategory: has category
+    Topping --> ToppingType: has type
+    Receipt --> Order: records
+%% Application relationships
+    Application ..> UserInterface: starts
+    UserInterface ..> Order: manages
+    UserInterface ..> ReceiptWriter: saves receipts
+    UserInterface ..> SwarmRecommendation: requests suggestions
+    SwarmRecommendation ..> Pizza: analyzes
+    ReceiptWriter ..> Receipt: writes
+%% 🎨 Color theme
 %% Models - blue borders
-    style Menu fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-    style Pizza fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-    style Drink fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-    style GarlicKnots fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-    style Wine fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-    style Wine fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-    style Order fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-    style Topping fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-    style Receipt fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-
+    style Menu fill: #FFFFFF, stroke: #3977B8, stroke-width: 2px, color: #111111
+    style Pizza fill: #FFFFFF, stroke: #3977B8, stroke-width: 2px, color: #111111
+    style Drink fill: #FFFFFF, stroke: #3977B8, stroke-width: 2px, color: #111111
+    style GarlicKnots fill: #FFFFFF, stroke: #3977B8, stroke-width: 2px, color: #111111
+    style Wine fill: #FFFFFF, stroke: #3977B8, stroke-width: 2px, color: #111111
+    style Wine fill: #FFFFFF, stroke: #3977B8, stroke-width: 2px, color: #111111
+    style Order fill: #FFFFFF, stroke: #3977B8, stroke-width: 2px, color: #111111
+    style Topping fill: #FFFFFF, stroke: #3977B8, stroke-width: 2px, color: #111111
+    style Receipt fill: #FFFFFF, stroke: #3977B8, stroke-width: 2px, color: #111111
 %% UI - green border
-    style Application fill:#FFFFFF,stroke:#39845A,stroke-width:2px,color:#111111
-    style UserInterface fill:#FFFFFF,stroke:#39845A,stroke-width:2px,color:#111111
-
+    style Application fill: #FFFFFF, stroke: #39845A, stroke-width: 2px, color: #111111
+    style UserInterface fill: #FFFFFF, stroke: #39845A, stroke-width: 2px, color: #111111
 %% Utilities - purple borders
-    style ReceiptWriter fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
-    style SwarmRecommendation fill:#FFFFFF,stroke:#8055A5,stroke-width:2px,color:#111111
-
+    style ReceiptWriter fill: #FFFFFF, stroke: #8055A5, stroke-width: 2px, color: #111111
+    style SwarmRecommendation fill: #FFFFFF, stroke: #8055A5, stroke-width: 2px, color: #111111
 %% Enums - orange borders
-    style PizzaSize fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style CrustType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style DrinkSize fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style WineType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style WineServing fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style WineType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style WineServing fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style ToppingCategory fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style ToppingType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style Sauce fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style PizzaSize fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
+    style CrustType fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
+    style DrinkSize fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
+    style WineType fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
+    style WineServing fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
+    style WineType fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
+    style WineServing fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
+    style ToppingCategory fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
+    style ToppingType fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
+    style Sauce fill: #FFFFFF, stroke: #D58A32, stroke-width: 2px, color: #111111
 
 
 
