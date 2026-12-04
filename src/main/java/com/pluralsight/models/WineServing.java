@@ -1,10 +1,6 @@
 package com.pluralsight.models;
 
-// ==================================================
-//                  WINE SERVING OPTIONS
-// ==================================================
-
-public enum WineServing {
-    GLASS,
-    BOTTLE
+public class WineServing {
+    public static final String GLASS = "GLASS";
+    public static final String BOTTLE = "BOTTLE";
 }
