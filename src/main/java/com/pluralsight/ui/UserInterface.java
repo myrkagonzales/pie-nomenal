@@ -121,7 +121,7 @@ public class UserInterface {
         //                   CHOOSE DRINK SIZE
         // ==================================================
 
-        // display available drink sizes from drinksize enum
+        // display available drink sizes from drink size enum
         // values() keeps the menu in sync with the enum
         DrinkSize[] sizes = DrinkSize.values();
 
@@ -282,13 +282,17 @@ public class UserInterface {
         System.out.println(ConsoleStyles.heading("BUILD YOUR PIZZA"));
         System.out.println(ConsoleStyles.section("CHOOSE YOUR SIZE"));
 
-        PizzaSize[] sizes = PizzaSize.values();
+        String[] sizes = {
+                PizzaSize.PERSONAL,
+                PizzaSize.MEDIUM,
+                PizzaSize.LARGE
+        };
 
         for (int i = 0; i < sizes.length; i++) {
             System.out.println((i + 1) + ") " + sizes[i]);
         }
         int sizeChoice = readChoice(sizes.length, false);
-        PizzaSize size = sizes[sizeChoice - 1];
+        String size = sizes[sizeChoice - 1];
 
         CrustType[] crusts = CrustType.values();
 

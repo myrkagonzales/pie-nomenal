@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+
 // Representation of customers customized pizza order
 public class Pizza extends Menu {
 
@@ -12,7 +13,7 @@ public class Pizza extends Menu {
     // ==================================================
 
     // Stores pizza size, crust and stuffed crust selection
-    private PizzaSize size;
+    private String size;
     private CrustType crustType;
     private boolean stuffedCrust;
 
@@ -26,7 +27,7 @@ public class Pizza extends Menu {
     // ==================================================
 
     // creates pizza with its selected size, crust, and stuffed crust option
-    public Pizza(PizzaSize size, CrustType crustType, boolean stuffedCrust) {
+    public Pizza(String size, CrustType crustType, boolean stuffedCrust) {
         this.size = size;
         this.crustType = crustType;
         this.stuffedCrust = stuffedCrust;
@@ -36,11 +37,11 @@ public class Pizza extends Menu {
     //              GETTERS AND SETTERS
     // ==================================================
 
-    public PizzaSize getSize() {
+    public String getSize() {
         return size;
     }
 
-    public void setSize(PizzaSize size) {
+    public void setSize(String size) {
         this.size = size;
     }
 
@@ -98,11 +99,18 @@ public class Pizza extends Menu {
 
     // returns the base price determined by pizza size
     public BigDecimal getBasePrice() {
-        return switch (size) {
-            case PERSONAL -> new BigDecimal("8.50");
-            case MEDIUM -> new BigDecimal("12.00");
-            case LARGE -> new BigDecimal("16.50");
-        };
+
+        if (PizzaSize.PERSONAL.equals(size)) {
+            return new BigDecimal("8.50");
+        } else if (PizzaSize.MEDIUM.equals(size)) {
+            return new BigDecimal("12.00");
+        } else if (PizzaSize.LARGE.equals(size)) {
+            return new BigDecimal("16.50");
+        } else {
+            throw new IllegalArgumentException("Invalid pizza size");
+
+        }
+
     }
 
     // calculates the complete pizza price, including premium toppings
