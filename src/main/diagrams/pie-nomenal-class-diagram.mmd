@@ -55,6 +55,7 @@ classDiagram
 
  class GarlicKnots {
      +getPrice() BigDecimal
+     +displayDetails() String
  }
 
  class Wine {
@@ -69,7 +70,7 @@ classDiagram
      +addItem(Menu menu) void
      +getItems() List~Menu~
      +calculateTotal() BigDecimal
-     +displayDetails() void
+     +displayDetails() String
      +isValid() boolean
      +cancel() void
  }
@@ -108,7 +109,29 @@ class Topping {
         THICK
         CAULIFLOWER
     }
-    class WineType {\n        <<enumeration>>\n        RED\n        WHITE\n        ROSE\n    }\n    class WineServing {\n        <<enumeration>>\n        GLASS\n        BOTTLE\n    }\n    class DrinkSize {
+    class WineType {
+        <<enumeration>>
+        RED
+        WHITE
+        ROSE
+    }
+    class WineServing {
+        <<enumeration>>
+        GLASS
+        BOTTLE
+    }
+    class WineType {
+        <<enumeration>>
+        RED
+        WHITE
+        ROSE
+    }
+    class WineServing {
+        <<enumeration>>
+        GLASS
+        BOTTLE
+    }
+    class DrinkSize {
         <<enumeration>>
         SMALL
         MEDIUM
@@ -147,7 +170,11 @@ class Topping {
  Pizza --> Sauce : selects
  Pizza --> PizzaSize : has size
  Pizza --> CrustType : has crust
- Drink --> DrinkSize : has size\n Wine --> WineType : has type\n Wine --> WineServing : has serving
+ Drink --> DrinkSize : has size
+ Wine --> WineType : has type
+ Wine --> WineServing : has serving
+ Wine --> WineType : has type
+ Wine --> WineServing : has serving
  Topping --> ToppingCategory : has category
  Topping --> ToppingType : has type
  Receipt --> Order : records
@@ -165,7 +192,9 @@ class Topping {
     style Menu fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
     style Pizza fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
     style Drink fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
-    style GarlicKnots fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111\n    style Wine fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+    style GarlicKnots fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+    style Wine fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
+    style Wine fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
     style Order fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
     style Topping fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
     style Receipt fill:#FFFFFF,stroke:#3977B8,stroke-width:2px,color:#111111
@@ -181,7 +210,11 @@ class Topping {
 %% Enums - orange borders
     style PizzaSize fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
     style CrustType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
-    style DrinkSize fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111\n    style WineType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111\n    style WineServing fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style DrinkSize fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style WineType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style WineServing fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style WineType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
+    style WineServing fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
     style ToppingCategory fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
     style ToppingType fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
     style Sauce fill:#FFFFFF,stroke:#D58A32,stroke-width:2px,color:#111111
