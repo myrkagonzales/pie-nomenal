@@ -44,7 +44,7 @@ public class Topping {
         this.name = name;
     }
 
-    public ToppingCategory getCategory() {
+    public String getCategory() {
         return category;
     }
 
@@ -52,7 +52,7 @@ public class Topping {
         this.category = category;
     }
 
-    public ToppingType getType() {
+    public String getType() {
         return type;
     }
 
@@ -120,13 +120,13 @@ public class Topping {
             BigDecimal firstPortionPrice;
             BigDecimal extraPortionPrice;
 
-            if (PERSONAL.equals(size)) {
+            if (PizzaSize.PERSONAL.equals(size)) {
                 firstPortionPrice = new BigDecimal("0.75");
                 extraPortionPrice = new BigDecimal("0.30");
-            } else if (MEDIUM.equals(size)) {
+            } else if (PizzaSize.MEDIUM.equals(size)) {
                 firstPortionPrice = new BigDecimal("1.50");
                 extraPortionPrice = new BigDecimal("0.60");
-            } else if (LARGE.equals(size)) {
+            } else if (PizzaSize.LARGE.equals(size)) {
                 firstPortionPrice = new BigDecimal("2.25");
                 extraPortionPrice = new BigDecimal("0.90");
             } else {
