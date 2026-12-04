@@ -2,8 +2,6 @@ package com.pluralsight.models;
 
 import java.math.BigDecimal;
 
-import static com.pluralsight.models.PizzaSize.*;
-
 // this class represents an individual topping that can be added to a pizza
 public class Topping {
 
@@ -13,8 +11,8 @@ public class Topping {
 
     // storing the topping's name, category, and type
     private String name;
-    private ToppingCategory category;
-    private ToppingType type;
+    private String category;
+    private String type;
 
     // tracks how many portions of this topping are added
     private int quantity;
@@ -23,7 +21,7 @@ public class Topping {
     //                    CONSTRUCTOR
     // ==================================================
 
-    public Topping(String name, ToppingCategory category, ToppingType type, int quantity) {
+    public Topping(String name, String category, String type, int quantity) {
         if (quantity < 1) {
             throw new IllegalArgumentException("Quantity must be at least 1. ");
         }
@@ -50,7 +48,7 @@ public class Topping {
         return category;
     }
 
-    public void setCategory(ToppingCategory category) {
+    public void setCategory(String category) {
         this.category = category;
     }
 
@@ -58,7 +56,7 @@ public class Topping {
         return type;
     }
 
-    public void setType(ToppingType type) {
+    public void setType(String type) {
         this.type = type;
     }
 
@@ -90,24 +88,24 @@ public class Topping {
     // calculates the topping price based on its category, type, and pizza size
     public BigDecimal getPrice(String size) {
         // regular toppings are included in the pizzas base price
-        if (category == ToppingCategory.REGULAR) {
+        if (ToppingCategory.REGULAR.equals(category)) {
             return BigDecimal.ZERO;
         }
         // premium meat topping prices
-        if (type == ToppingType.MEAT) {
+        if (ToppingType.MEAT.equals(type)) {
 
             // regular toppings are included in the pizza's base price
             BigDecimal firstPortionPrice;
             BigDecimal extraPortionPrice;
 
             // premium meat topping prices
-            if (PERSONAL.equals(size)) {
+            if (PizzaSize.PERSONAL.equals(size)) {
                 firstPortionPrice = new BigDecimal("1.00");
                 extraPortionPrice = new BigDecimal("0.50");
-            } else if (MEDIUM.equals(size)) {
+            } else if (PizzaSize.MEDIUM.equals(size)) {
                 firstPortionPrice = new BigDecimal("2.00");
                 extraPortionPrice = new BigDecimal("1.00");
-            } else if (LARGE.equals(size)) {
+            } else if (PizzaSize.LARGE.equals(size)) {
                 firstPortionPrice = new BigDecimal("3.00");
                 extraPortionPrice = new BigDecimal("1.50");
             } else {
@@ -117,7 +115,7 @@ public class Topping {
                     extraPortionPrice.multiply(BigDecimal.valueOf(quantity - 1)));
         }
         // premium cheese topping prices
-        if (type == ToppingType.CHEESE) {
+        if (ToppingType.CHEESE.equals(type)) {
 
             BigDecimal firstPortionPrice;
             BigDecimal extraPortionPrice;
